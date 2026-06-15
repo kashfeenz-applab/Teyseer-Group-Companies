@@ -154,7 +154,7 @@ header nav,header nav *{background:transparent!important;backdrop-filter:none!im
         <div id="formWrap">
           <div class="form-title">Join the Talent Community</div>
           <div class="form-sub">Takes under 2 minutes. No account required.</div>
-          <form onsubmit="submitForm(event)">
+          <form id="contactForm" onsubmit="return false" style="pointer-events:none">
             <div class="form-grid">
               <div><label class="fi-label">First Name *</label><input class="fi" type="text" placeholder="First name" required /></div>
               <div><label class="fi-label">Last Name *</label><input class="fi" type="text" placeholder="Last name" required /></div>
@@ -178,7 +178,7 @@ header nav,header nav *{background:transparent!important;backdrop-filter:none!im
               </div>
               <div class="full">
                 <label class="fi-label" style="margin-bottom:8px">Upload CV (Optional)</label>
-                <div class="drop-zone" id="dropZone" onclick="document.getElementById('cvInput').click()">
+                <div class="drop-zone" id="dropZone" style="cursor:default">
                   <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                   <span id="dropLabel">Drag & drop or click to upload your CV</span>
                   <small>PDF or DOC · Max 5MB</small>
@@ -206,22 +206,22 @@ header nav,header nav *{background:transparent!important;backdrop-filter:none!im
 <div class="benefits-strip">
   <div class="ben-grid" style="max-width:1320px;margin:0 auto">
     <div class="ben-tile reveal">
-      <div class="ben-icon">🔔</div>
+      <div class="ben-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2A3C8E" stroke-width="1.8"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
       <div class="ben-title">Early Role Alerts</div>
       <div class="ben-desc">Be notified before new roles are publicly posted</div>
     </div>
     <div class="ben-tile reveal rd1">
-      <div class="ben-icon">🎯</div>
+      <div class="ben-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2A3C8E" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg></div>
       <div class="ben-title">Tailored Matching</div>
       <div class="ben-desc">Roles matched to your skills, experience, and sector</div>
     </div>
     <div class="ben-tile reveal rd2">
-      <div class="ben-icon">🤝</div>
+      <div class="ben-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2A3C8E" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87m-4-12a4 4 0 0 1 0 7.75"/></svg></div>
       <div class="ben-title">Direct Access</div>
       <div class="ben-desc">Connect directly with Teyseer's recruitment team</div>
     </div>
     <div class="ben-tile reveal rd3">
-      <div class="ben-icon">📊</div>
+      <div class="ben-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2A3C8E" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></div>
       <div class="ben-title">Insider Insights</div>
       <div class="ben-desc">News and updates about Teyseer Group and its companies</div>
     </div>
@@ -274,8 +274,8 @@ header nav,header nav *{background:transparent!important;backdrop-filter:none!im
   <div class="cta-in">
     <h2 class="cta-h2">Ready to Apply Now?</h2>
     <div class="cta-btns">
-      <a class="cta-btn-pri" href="Roles.html">Explore Open Roles →</a>
-      <a class="cta-btn-sec" href="Careers Landing.html">Career Pathways →</a>
+      <span class="cta-btn-pri" style="cursor:default">Explore Open Roles →</span>
+      <span class="cta-btn-sec" style="cursor:default">Career Pathways →</span>
     </div>
   </div>
 </section>
@@ -352,12 +352,11 @@ function fileSelected(input) {
   }
 }
 const dz = document.getElementById('dropZone');
-dz.addEventListener('dragover', e => { e.preventDefault(); dz.style.borderColor = 'var(--blue)'; });
-dz.addEventListener('dragleave', () => { dz.style.borderColor = 'var(--line)'; });
-dz.addEventListener('drop', e => {
-  e.preventDefault(); dz.style.borderColor = 'var(--line)';
-  if (e.dataTransfer.files[0]) document.getElementById('dropLabel').textContent = e.dataTransfer.files[0].name;
-});
+if(dz){
+  dz.style.cursor = 'default';
+  dz.onclick = function(e){ e.stopPropagation(); e.preventDefault(); return false; };
+  // no drag events wired
+}
 document.querySelectorAll('.int-opt').forEach(opt => {
   opt.addEventListener('change', () => opt.classList.toggle('selected', opt.querySelector('input').checked));
 });
