@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Our Locations — Teyseer Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--blue:#2A3C8E;--blue-dark:#1F2D6B;--sky:#DCE5F2;--night:#2A2A2A;--white:#F4F3EF;--paper:#FFFFFF;--line:#DAD8D0;--muted:#5C5C66;--steel:#A6A8BA;--font:"Cabin",system-ui,sans-serif;--mono:"JetBrains Mono",monospace}
+html{scroll-behavior:smooth;height:100%}body{font-family:var(--font);background:var(--white);color:var(--night);-webkit-font-smoothing:antialiased;line-height:1.65}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1320px;margin:0 auto;padding:0 40px}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* HERO */
+.hero{background:var(--blue);padding:64px 0 56px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:400px;height:400px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Crect x='130' y='130' width='100' height='100' transform='rotate(45 180 180)' fill='none' stroke='white' stroke-opacity='0.09' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat center;pointer-events:none}
+.hero-in{position:relative;z-index:1}
+.hero-eye{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:12px}
+.hero-h1{font-size:clamp(32px,4vw,52px);font-weight:700;color:#fff;letter-spacing:-.02em;line-height:1.05;margin-bottom:10px}
+.hero-sub{font-size:15px;color:rgba(255,255,255,.65);max-width:52ch;line-height:1.65}
+
+/* STATS */
+.loc-stats{background:var(--blue-dark)}
+.ls-grid{display:grid;grid-template-columns:repeat(4,1fr);max-width:1320px;margin:0 auto}
+.ls-tile{padding:28px 24px;text-align:center;border-right:1px solid rgba(255,255,255,.1)}
+.ls-tile:last-child{border-right:none}
+.ls-n{font-size:clamp(28px,3vw,44px);font-weight:700;color:#fff;line-height:1}
+.ls-l{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-top:5px}
+
+/* MAP + LIST LAYOUT */
+.map-layout{display:grid;grid-template-columns:340px 1fr;min-height:640px;border-top:1px solid var(--line)}
+
+/* LOCATION LIST */
+.loc-list{border-right:1px solid var(--line);overflow-y:auto;max-height:640px;background:var(--paper)}
+.loc-filter-bar{padding:16px;border-bottom:1px solid var(--line);background:var(--white);position:sticky;top:0;z-index:5}
+.lf-search{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);padding:8px 12px;background:var(--paper);margin-bottom:8px}
+.lf-search svg{width:12px;height:12px;stroke:var(--steel);fill:none;flex-shrink:0}
+.lf-search input{border:none;outline:none;font-size:12px;font-family:var(--font);background:transparent;color:var(--night);width:100%}
+.lf-pills{display:flex;gap:6px;flex-wrap:wrap}
+.lf-pill{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border:1.5px solid var(--line);background:none;cursor:pointer;font-size:10px;color:var(--muted);transition:all .15s}
+.lf-pill.active,.lf-pill:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+.loc-item{padding:14px 16px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .15s;border-left:3px solid transparent}
+.loc-item:hover,.loc-item.active{background:var(--sky);border-left-color:var(--blue)}
+.li-tag{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);background:var(--sky);padding:2px 6px;border-radius:2px;display:inline-flex;margin-bottom:5px}
+.li-name{font-size:13px;font-weight:700;color:var(--blue-dark);line-height:1.3;margin-bottom:3px}
+.li-addr{font-family:var(--mono);font-size:9px;letter-spacing:.06em;color:var(--steel);line-height:1.5}
+.no-locs{padding:32px;text-align:center;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--steel)}
+
+/* MAP */
+#map{width:100%;height:640px}
+
+/* LOCATION DETAIL POPUP */
+.loc-popup{position:absolute;bottom:20px;right:20px;background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--blue);padding:20px 22px;max-width:280px;z-index:400;box-shadow:0 4px 24px rgba(42,60,142,.12);display:none}
+.lp-tag{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+.lp-name{font-size:15px;font-weight:700;color:var(--blue-dark);margin-bottom:4px}
+.lp-addr{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:12px}
+.lp-link{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);display:flex;align-items:center;gap:5px}
+.lp-close{position:absolute;top:10px;right:10px;background:none;border:none;cursor:pointer;font-size:16px;color:var(--steel);line-height:1}
+
+/* ALL LOCATIONS GRID */
+.all-locs-sec{padding:64px 0;border-top:1px solid var(--line)}
+.locs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line);border:1px solid var(--line);margin-top:40px}
+.loc-card{background:var(--paper);padding:24px 22px;transition:background .2s}
+.loc-card:hover{background:var(--sky)}
+.lc-tag{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);background:var(--sky);padding:2px 7px;border-radius:2px;display:inline-flex;margin-bottom:10px}
+.lc-name{font-size:14px;font-weight:700;color:var(--blue-dark);margin-bottom:4px;line-height:1.3}
+.lc-co{font-size:12px;color:var(--muted);margin-bottom:8px}
+.lc-addr{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--steel);line-height:1.6}
+.lc-hours{font-family:var(--mono);font-size:9px;letter-spacing:.06em;color:var(--steel);margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+
+/* CTA */
+#cta{background:linear-gradient(135deg,#e4eaf6 0%,#d0d9ef 100%)}
+.cta-in{max-width:1320px;margin:0 auto;padding:52px 40px;display:flex;align-items:center;justify-content:space-between;gap:48px}
+.cta-h2{font-size:clamp(20px,2vw,30px);font-weight:700;color:var(--blue-dark);max-width:36ch;line-height:1.25;margin:0}
+.cta-btns{display:flex;align-items:center;gap:20px;flex-shrink:0}
+.cta-btn-pri{padding:13px 26px;background:var(--blue-dark);color:#fff;font-size:13px;font-weight:700;border-radius:3px}
+.cta-btn-sec{font-size:13px;font-weight:600;color:var(--blue-dark);opacity:.75}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header style="background:#2A3C8E;padding:0 40px;display:block">
+  <div style="max-width:1320px;margin:0 auto;height:68px;display:flex;align-items:center;gap:40px">
+    <img src="img/teyseer-logo-full.png" alt="Teyseer Holding W.L.L." style="height:42px;width:auto;object-fit:contain;display:block;filter:brightness(0) invert(1);flex-shrink:0"/>
+    <nav style="display:flex;align-items:center;gap:4px;margin-left:auto;flex-shrink:0">
+      <a href="#" style="font-size:13.5px;color:rgba(255,255,255,0.75);text-decoration:none;padding:8px 12px;white-space:nowrap;font-family:system-ui,sans-serif">Home</a>
+      <a href="#" style="font-size:13.5px;color:rgba(255,255,255,0.75);text-decoration:none;padding:8px 12px;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;font-family:system-ui,sans-serif">About Us <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 4l3 3 3-3" stroke="rgba(255,255,255,0.7)" stroke-width="1.4" stroke-linecap="round"/></svg></a>
+      <a href="#" style="font-size:13.5px;color:rgba(255,255,255,0.75);text-decoration:none;padding:8px 12px;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;font-family:system-ui,sans-serif">Group Companies <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 4l3 3 3-3" stroke="rgba(255,255,255,0.7)" stroke-width="1.4" stroke-linecap="round"/></svg></a>
+      <a href="#" style="font-size:13.5px;color:rgba(255,255,255,0.75);text-decoration:none;padding:8px 12px;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;font-family:system-ui,sans-serif">Teyseer Verticals <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 4l3 3 3-3" stroke="rgba(255,255,255,0.7)" stroke-width="1.4" stroke-linecap="round"/></svg></a>
+      <a href="#" style="font-size:13.5px;color:rgba(255,255,255,0.75);text-decoration:none;padding:8px 12px;white-space:nowrap;font-family:system-ui,sans-serif">News</a>
+      <a href="Contact Us.html" style="font-size:13.5px;color:rgba(255,255,255,0.75);text-decoration:none;padding:8px 12px;white-space:nowrap;font-family:system-ui,sans-serif">Contact Us</a>
+    </nav>
+    <div style="display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,0.25);border-radius:999px;overflow:hidden;flex-shrink:0">
+      <button style="background:transparent!important;border:none!important;cursor:pointer;color:rgba(255,255,255,0.8);padding:7px 14px;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-family:system-ui,sans-serif;white-space:nowrap"><svg width="14" height="14" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="6.5" cy="6.5" r="4.5"/><path d="M10 10l3 3"/></svg>Search</button>
+      <div style="width:1px;height:18px;background:rgba(255,255,255,0.25)"></div>
+      <button style="background:transparent!important;border:none!important;cursor:pointer;color:rgba(255,255,255,0.8);padding:7px 14px;display:inline-flex;align-items:center;gap:5px;font-size:13px;font-family:system-ui,sans-serif;white-space:nowrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>En</button>
+      <div style="width:1px;height:18px;background:rgba(255,255,255,0.25)"></div>
+      <button style="background:transparent!important;border:none!important;cursor:pointer;color:rgba(255,255,255,0.8);padding:7px 12px;display:inline-flex;align-items:center;font-family:system-ui,sans-serif"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="5" r="2"/><path d="M12 7v5m0 0l-4 5m4-5l4 5M8 12H5m14 0h-3"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-eye">Teyseer Group</div>
+    <h1 class="hero-h1 reveal">Our Locations.</h1>
+    <p class="hero-sub reveal">40+ locations across Doha — from showrooms and service centres to technology offices and industrial facilities.</p>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="loc-stats">
+  <div class="ls-grid">
+    <div class="ls-tile"><div class="ls-n">40+</div><div class="ls-l">Locations in Qatar</div></div>
+    <div class="ls-tile"><div class="ls-n">18</div><div class="ls-l">Group Companies</div></div>
+    <div class="ls-tile"><div class="ls-n">9</div><div class="ls-l">Industry Verticals</div></div>
+    <div class="ls-tile"><div class="ls-n">Doha</div><div class="ls-l">Primary Presence</div></div>
+  </div>
+</div>
+
+<!-- MAP + LIST -->
+<div style="max-width:1320px;margin:0 auto;padding:0 40px">
+  <div class="map-layout" style="position:relative">
+
+    <!-- LOCATION LIST -->
+    <div class="loc-list" id="locList">
+      <div class="loc-filter-bar">
+        <div class="lf-search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" id="locSearch" placeholder="Search locations…" oninput="filterLocations()"/>
+        </div>
+        <div class="lf-pills" id="locPills">
+          <button class="lf-pill active" onclick="setLocFilter('all',this)">All</button>
+          <button class="lf-pill" onclick="setLocFilter('automotive',this)">Automotive</button>
+          <button class="lf-pill" onclick="setLocFilter('it',this)">IT</button>
+          <button class="lf-pill" onclick="setLocFilter('construction',this)">Construction</button>
+          <button class="lf-pill" onclick="setLocFilter('hq',this)">HQ</button>
+        </div>
+      </div>
+      <div id="locItems"></div>
+    </div>
+
+    <!-- MAP -->
+    <div style="position:relative">
+      <div id="map"></div>
+      <div class="loc-popup" id="locPopup">
+        <button class="lp-close" onclick="document.getElementById('locPopup').style.display='none'">×</button>
+        <div class="lp-tag" id="ppTag"></div>
+        <div class="lp-name" id="ppName"></div>
+        <div class="lp-addr" id="ppAddr"></div>
+        <a class="lp-link" href="#" id="ppLink" target="_blank">Open in Google Maps ↗</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ALL LOCATIONS GRID -->
+<section class="all-locs-sec">
+  <div class="wrap">
+    <div style="font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);display:flex;align-items:center;gap:8px;margin-bottom:14px" class="reveal"><span style="width:10px;height:10px;background:var(--blue);transform:rotate(45deg);display:inline-block"></span> All Locations</div>
+    <h2 style="font-size:clamp(22px,2.4vw,34px);font-weight:700;color:var(--blue-dark);margin-bottom:8px" class="reveal">Find Us Across Qatar.</h2>
+    <p style="font-size:15px;color:var(--muted);max-width:52ch" class="reveal">All Teyseer Group locations — including showrooms, service centres, offices, and industrial facilities.</p>
+
+    <!-- FILTERS -->
+    <div style="display:flex;gap:24px;align-items:flex-start;margin-top:32px;margin-bottom:0;flex-wrap:wrap">
+      <div>
+        <div style="font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--steel);margin-bottom:8px">By Vertical</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap" id="vertFilterPills">
+          <button class="lf-pill active" onclick="setGridFilter('vert','all',this)">All</button>
+          <button class="lf-pill" onclick="setGridFilter('vert','automotive',this)">Automotive</button>
+          <button class="lf-pill" onclick="setGridFilter('vert','it',this)">IT</button>
+          <button class="lf-pill" onclick="setGridFilter('vert','construction',this)">Construction</button>
+          <button class="lf-pill" onclick="setGridFilter('vert','hq',this)">Head Office</button>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--steel);margin-bottom:8px">By Area</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap" id="areaFilterPills">
+          <button class="lf-pill active" onclick="setGridFilter('area','all',this)">All Areas</button>
+          <button class="lf-pill" onclick="setGridFilter('area','airport',this)">Airport Road</button>
+          <button class="lf-pill" onclick="setGridFilter('area','salwa',this)">Salwa Road</button>
+          <button class="lf-pill" onclick="setGridFilter('area','industrial',this)">Industrial Area</button>
+          <button class="lf-pill" onclick="setGridFilter('area','old-airport',this)">Old Airport</button>
+          <button class="lf-pill" onclick="setGridFilter('area','hilal',this)">Hilal</button>
+        </div>
+      </div>
+      <div style="margin-left:auto;align-self:flex-end">
+        <span id="gridCount" style="font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--steel)">12 locations</span>
+      </div>
+    </div>
+    <div class="locs-grid" id="allLocsGrid" style="margin-top:2px"></div>
+    <div id="gridNoResults" style="display:none;padding:48px;text-align:center;background:var(--paper);border:1px solid var(--line);font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--steel)">No locations match — try a different filter</div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-in">
+    <h2 class="cta-h2">Have a Question? We're Here to Help.</h2>
+    <div class="cta-btns">
+      <a class="cta-btn-pri" href="Contact Us.html">Contact Us →</a>
+      <a class="cta-btn-sec" href="Careers Landing.html">Explore Careers →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background:#2A3C8E;color:#fff;font-family:system-ui,sans-serif;display:block">
+  <div style="max-width:1320px;margin:0 auto;padding:60px 40px 56px;display:flex;align-items:flex-start;gap:0">
+    <div style="flex:0 0 340px;padding-right:40px">
+      <img src="img/teyseer-logo-full.png" alt="Teyseer" style="height:50px;width:auto;display:block;filter:brightness(0) invert(1);margin-bottom:14px"/>
+      <p style="font-size:13px;color:rgba(255,255,255,0.38);line-height:1.7;max-width:240px;margin:0">Building excellence since 1968. A trusted leader in automotive, technology, and national development.</p>
+    </div>
+    <div style="flex:1"></div>
+    <div style="flex:0 0 190px;padding-right:32px">
+      <p style="font-size:14px;font-weight:500;color:rgba(255,255,255,0.75);margin:0 0 20px 0">Company</p>
+      <a href="#" style="display:block;font-size:13px;color:rgba(255,255,255,0.55);text-decoration:none;margin-bottom:12px">About Teyseer</a>
+      <a href="#" style="display:block;font-size:13px;color:rgba(255,255,255,0.55);text-decoration:none;margin-bottom:12px">Our History</a>
+      <a href="Contact Us.html" style="display:block;font-size:13px;color:rgba(255,255,255,0.55);text-decoration:none;margin-bottom:12px">Contact Us</a>
+    </div>
+    <div style="flex:0 0 190px;padding-right:32px">
+      <p style="font-size:14px;font-weight:500;color:rgba(255,255,255,0.75);margin:0 0 20px 0">Verticals</p>
+      <a href="#" style="display:block;font-size:13px;color:rgba(255,255,255,0.55);text-decoration:none;margin-bottom:12px">Automotive</a>
+      <a href="#" style="display:block;font-size:13px;color:rgba(255,255,255,0.55);text-decoration:none;margin-bottom:12px">Information Technology</a>
+      <a href="#" style="display:block;font-size:13px;color:rgba(255,255,255,0.55);text-decoration:none;margin-bottom:12px">Contracting</a>
+    </div>
+    <div style="flex:0 0 190px">
+      <p style="font-size:14px;font-weight:500;color:rgba(255,255,255,0.75);margin:0 0 20px 0">Contact</p>
+      <a href="tel:+97444581111" style="display:block;font-size:13px;color:rgba(255,255,255,0.55);text-decoration:none;margin-bottom:12px">+974 4458 1111</a>
+      <a href="mailto:info@teyseergroup.com" style="display:block;font-size:13px;color:rgba(255,255,255,0.55);text-decoration:none;margin-bottom:12px">info@teyseergroup.com</a>
+    </div>
+  </div>
+  <div style="border-top:1px solid rgba(255,255,255,0.12);max-width:1320px;margin:0 auto;padding:20px 40px;display:flex;align-items:center;justify-content:space-between">
+    <p style="font-size:12px;color:rgba(255,255,255,0.35);margin:0">© 2025 Teyseer Holding W.L.L. All rights reserved.</p>
+    <div style="display:flex;gap:10px">
+      <a href="https://www.linkedin.com/company/teyseer-group" target="_blank" style="width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,0.1);display:inline-flex;align-items:center;justify-content:center;text-decoration:none"><svg viewBox="0 0 24 24" style="width:14px;height:14px;fill:rgba(255,255,255,0.6)"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 56"><rect width="80" height="18" fill="#2A3C8E"/><text x="5" y="12" font-family="sans-serif" font-size="7" font-weight="bold" fill="white">Our Locations</text><rect y="18" width="22" height="38" fill="#F4F3EF"/><rect x="23" y="18" width="57" height="38" fill="#e8eef6"/><circle cx="40" cy="35" r="5" fill="#2A3C8E" opacity="0.5"/><circle cx="55" cy="28" r="3" fill="#2A3C8E" opacity="0.4"/><circle cx="35" cy="42" r="3" fill="#2A3C8E" opacity="0.3"/></svg></template>
+
+<script>
+var LOCATIONS = [
+  {id:1,name:"Teyseer Group Head Office",co:"Teyseer Holding W.L.L.",cat:"hq",area:"airport",tag:"HQ",lat:25.2854,lng:51.5310,addr:"Airport Road, Zone 42, Street 310, Building 172, Doha",hours:"Sun–Thu 8:00–17:00",gmaps:"https://maps.google.com/?q=25.2854,51.5310"},
+  {id:2,name:"Suzuki & Peugeot Showroom",co:"Teyseer Motors W.L.L.",cat:"automotive",area:"salwa",tag:"Automotive",lat:25.2744,lng:51.5060,addr:"Salwa Road, Near Landmark Mall, Doha",hours:"Sat–Thu 8:00–20:00",gmaps:"https://maps.google.com/?q=25.2744,51.5060"},
+  {id:3,name:"GWM Showroom — Airport Road",co:"Teyseer Motors W.L.L.",cat:"automotive",area:"airport",tag:"Automotive",lat:25.2810,lng:51.5250,addr:"Airport Road, Doha",hours:"Sat–Thu 8:00–20:00",gmaps:"https://maps.google.com/?q=25.2810,51.5250"},
+  {id:4,name:"Teyseer Service Centre — Salwa Road",co:"Teyseer Service Centre W.L.L.",cat:"automotive",area:"salwa",tag:"Automotive",lat:25.2620,lng:51.4990,addr:"Salwa Road Fuel & Service Station, Doha",hours:"Daily 6:00–22:00",gmaps:"https://maps.google.com/?q=25.2620,51.4990"},
+  {id:5,name:"Teyseer Service Centre — Airport Road",co:"Teyseer Service Centre W.L.L.",cat:"automotive",area:"airport",tag:"Automotive",lat:25.2870,lng:51.5340,addr:"Airport Road Service Station, Doha",hours:"Daily 6:00–22:00",gmaps:"https://maps.google.com/?q=25.2870,51.5340"},
+  {id:6,name:"Teyseer Rent A Car — Old Airport",co:"Teyseer Rent A Car Co. W.L.L.",cat:"automotive",area:"old-airport",tag:"Automotive",lat:25.2700,lng:51.5400,addr:"Old Airport Road, Doha",hours:"Daily 7:00–21:00",gmaps:"https://maps.google.com/?q=25.2700,51.5400"},
+  {id:7,name:"Computer Arabia — Head Office",co:"Computer Arabia W.L.L.",cat:"it",area:"airport",tag:"IT",lat:25.2840,lng:51.5290,addr:"Teyseer Group Head Office, Airport Road, Doha",hours:"Sun–Thu 8:00–17:00",gmaps:"https://maps.google.com/?q=25.2840,51.5290"},
+  {id:8,name:"Teyseer Technology Services",co:"Teyseer Technology Services Co. W.L.L.",cat:"it",area:"airport",tag:"IT",lat:25.2860,lng:51.5300,addr:"Teyseer Group Head Office, 1st Floor, Airport Road, Doha",hours:"Sun–Thu 8:00–17:00",gmaps:"https://maps.google.com/?q=25.2860,51.5300"},
+  {id:9,name:"Teyseer Building Materials — Industrial Area",co:"Teyseer Building Materials & Transport Co.",cat:"construction",area:"industrial",tag:"Construction",lat:25.2200,lng:51.5150,addr:"Industrial Area, Street 4, Doha",hours:"Sun–Thu 7:00–17:00",gmaps:"https://maps.google.com/?q=25.2200,51.5150"},
+  {id:10,name:"Teyseer Contracting — Site Office",co:"Teyseer Contracting Company W.L.L.",cat:"construction",area:"industrial",tag:"Construction",lat:25.2180,lng:51.5130,addr:"Industrial Area, Doha",hours:"Sun–Thu 7:00–17:00",gmaps:"https://maps.google.com/?q=25.2180,51.5130"},
+  {id:11,name:"Dutest Qatar Laboratory",co:"Dutest Qatar W.L.L.",cat:"construction",area:"industrial",tag:"Construction",lat:25.2240,lng:51.5170,addr:"Industrial Area, Doha",hours:"Sun–Thu 7:30–17:00",gmaps:"https://maps.google.com/?q=25.2240,51.5170"},
+  {id:12,name:"Hilal Fuel & Service Station",co:"Teyseer Service Centre W.L.L.",cat:"automotive",area:"hilal",tag:"Automotive",lat:25.3100,lng:51.5350,addr:"Hilal Area, Doha",hours:"Daily 6:00–22:00",gmaps:"https://maps.google.com/?q=25.3100,51.5350"}
+];
+
+var locFilter = "all", locSearch = "";
+
+function setLocFilter(f, el) {
+  locFilter = f;
+  document.querySelectorAll(".lf-pill").forEach(function(p){p.classList.remove("active");});
+  el.classList.add("active");
+  renderLocList();
+}
+
+function filterLocations() {
+  locSearch = document.getElementById("locSearch").value.toLowerCase();
+  renderLocList();
+}
+
+function renderLocList() {
+  var filtered = LOCATIONS.filter(function(l){
+    var mf = locFilter === "all" || l.cat === locFilter;
+    var ms = !locSearch || l.name.toLowerCase().indexOf(locSearch) > -1 || l.co.toLowerCase().indexOf(locSearch) > -1;
+    return mf && ms;
+  });
+  var el = document.getElementById("locItems");
+  if (!filtered.length) {el.innerHTML = '<div class="no-locs">No locations found</div>'; return;}
+  el.innerHTML = filtered.map(function(l){
+    return '<div class="loc-item" id="li-'+l.id+'" onclick="focusLocation('+l.id+')">'
+      +'<div class="li-tag">'+l.tag+'</div>'
+      +'<div class="li-name">'+l.name+'</div>'
+      +'<div class="li-addr">'+l.co+'</div>'
+      +'<div class="li-addr">'+l.addr+'</div>'
+      +'</div>';
+  }).join("");
+}
+
+var gridVertFilter = "all", gridAreaFilter = "all";
+
+function setGridFilter(type, val, el) {
+  if (type === "vert") {
+    gridVertFilter = val;
+    document.querySelectorAll("#vertFilterPills .lf-pill").forEach(function(p){p.classList.remove("active");});
+  } else {
+    gridAreaFilter = val;
+    document.querySelectorAll("#areaFilterPills .lf-pill").forEach(function(p){p.classList.remove("active");});
+  }
+  el.classList.add("active");
+  renderAllLocsGrid();
+}
+
+function renderAllLocsGrid() {
+  var filtered = LOCATIONS.filter(function(l){
+    var mv = gridVertFilter === "all" || l.cat === gridVertFilter;
+    var ma = gridAreaFilter === "all" || l.area === gridAreaFilter;
+    return mv && ma;
+  });
+  var grid = document.getElementById("allLocsGrid");
+  var noRes = document.getElementById("gridNoResults");
+  var cnt = document.getElementById("gridCount");
+  if (cnt) cnt.textContent = filtered.length + " location" + (filtered.length !== 1 ? "s" : "");
+  if (!filtered.length) {
+    grid.innerHTML = "";
+    if (noRes) noRes.style.display = "block";
+    return;
+  }
+  if (noRes) noRes.style.display = "none";
+  grid.innerHTML = filtered.map(function(l){
+    return '<div class="loc-card">'
+      +'<div class="lc-tag">'+l.tag+'</div>'
+      +'<div class="lc-name">'+l.name+'</div>'
+      +'<div class="lc-co">'+l.co+'</div>'
+      +'<div class="lc-addr">'+l.addr+'</div>'
+      +'<div class="lc-hours">'+l.hours+'</div>'
+      +'</div>';
+  }).join("");
+}
+
+// Map
+var map, markers = {};
+window.addEventListener("load", function(){
+  map = L.map("map").setView([25.265, 51.52], 12);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: "© OpenStreetMap contributors", maxZoom: 19
+  }).addTo(map);
+
+  var svgIcon = L.divIcon({
+    html: '<div style="width:24px;height:24px;background:#2A3C8E;transform:rotate(45deg);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3)"></div>',
+    className: "",iconSize:[24,24],iconAnchor:[12,12],popupAnchor:[0,-14]
+  });
+
+  LOCATIONS.forEach(function(l){
+    var m = L.marker([l.lat, l.lng], {icon: svgIcon}).addTo(map);
+    m.on("click", function(){ showPopup(l); });
+    markers[l.id] = m;
+  });
+
+  renderLocList();
+  renderAllLocsGrid();
+});
+
+function focusLocation(id) {
+  document.querySelectorAll(".loc-item").forEach(function(li){li.classList.remove("active");});
+  var el = document.getElementById("li-"+id);
+  if (el) el.classList.add("active");
+  var l = LOCATIONS.find(function(x){return x.id===id;});
+  if (l && map) {
+    map.flyTo([l.lat, l.lng], 16, {duration:0.8});
+    showPopup(l);
+  }
+}
+
+function showPopup(l) {
+  document.getElementById("ppTag").textContent = l.tag + " · " + l.co;
+  document.getElementById("ppName").textContent = l.name;
+  document.getElementById("ppAddr").textContent = l.addr + "\n" + l.hours;
+  document.getElementById("ppLink").href = l.gmaps;
+  document.getElementById("locPopup").style.display = "block";
+}
+
+const obs = new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add("visible");obs.unobserve(e.target);}});},{threshold:0.07});
+document.querySelectorAll(".reveal").forEach(function(el){obs.observe(el);});
+</script>
+</body>
+</html>

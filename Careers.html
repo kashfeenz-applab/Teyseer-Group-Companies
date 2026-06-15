@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Careers — Teyseer Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#2A3C8E;--blue-dark:#1F2D6B;--sky-soft:#DCE5F2;--sky:#B6C9E6;
+  --night:#2A2A2A;--white:#F4F3EF;--paper:#FFFFFF;
+  --line:#DAD8D0;--line-soft:#E8E6DF;--muted:#5C5C66;--steel:#A6A8BA;
+  --font:"Cabin","Gill Sans MT",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+html{scroll-behavior:smooth;scroll-padding-top:0}
+body{font-family:var(--font);background:var(--white);color:var(--night);-webkit-font-smoothing:antialiased;font-size:15.5px;line-height:1.6;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+
+/* ── HERO ── */
+.hero-banner{background:var(--blue);padding:72px 0 64px;position:relative;overflow:hidden}
+.hero-banner::after{content:"";position:absolute;right:-60px;top:-60px;width:500px;height:500px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Crect x='155' y='155' width='110' height='110' transform='rotate(45 210 210)' fill='none' stroke='white' stroke-opacity='0.12' stroke-width='1.5'/%3E%3Crect x='115' y='115' width='190' height='190' transform='rotate(45 210 210)' fill='none' stroke='white' stroke-opacity='0.07' stroke-width='1'/%3E%3Crect x='75' y='75' width='270' height='270' transform='rotate(45 210 210)' fill='none' stroke='white' stroke-opacity='0.04' stroke-width='1'/%3E%3C/svg%3E") no-repeat center;pointer-events:none}
+.hero-in{max-width:1320px;margin:0 auto;padding:0 40px;position:relative;z-index:1}
+.hero-eye{font-family:var(--mono);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.55);margin-bottom:16px}
+.hero-h1{font-size:clamp(40px,5vw,68px);font-weight:700;color:#fff;letter-spacing:-0.02em;line-height:1.05;max-width:18ch;margin-bottom:20px}
+.hero-sub{font-size:16px;color:rgba(255,255,255,0.7);max-width:52ch;line-height:1.65;margin-bottom:36px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn-pri{padding:13px 26px;background:#fff;color:var(--blue);font-size:13px;font-weight:700;border-radius:3px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:background 0.2s}
+.btn-pri:hover{background:var(--sky-soft)}
+.btn-sec{padding:13px 26px;border:1.5px solid rgba(255,255,255,0.4);color:#fff;font-size:13px;font-weight:600;border-radius:3px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all 0.2s}
+.btn-sec:hover{border-color:rgba(255,255,255,0.8);background:rgba(255,255,255,0.08)}
+
+/* ── STATS BAR ── */
+.stats-bar{background:var(--blue-dark);border-top:1px solid rgba(255,255,255,0.1)}
+.stats-bar-in{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+.stat-tile{padding:32px 20px;text-align:center;border-right:1px solid rgba(255,255,255,0.08)}
+.stat-tile:last-child{border-right:none}
+.stat-num{font-size:clamp(32px,3.5vw,48px);font-weight:700;color:#fff;line-height:1}
+.stat-label{font-family:var(--mono);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-top:6px}
+
+/* ── SECTION COMMONS ── */
+.sec{padding:72px 0}
+.wrap{max-width:1320px;margin:0 auto;padding:0 40px}
+.sec-eye{font-family:var(--mono);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--blue);display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.sec-eye::before{content:"";width:10px;height:10px;background:var(--blue);transform:rotate(45deg);display:inline-block;flex-shrink:0}
+.sec-h2{font-size:clamp(22px,2.4vw,34px);font-weight:700;color:var(--blue-dark);margin-bottom:8px}
+.sec-sub{font-size:15px;color:var(--muted);max-width:56ch;line-height:1.7;margin-bottom:8px}
+.divider{width:100%;height:1px;background:var(--line);margin-bottom:36px}
+
+/* ── TRUST BADGES ── */
+.badge-row{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line);border:1px solid var(--line);margin-top:40px;max-width:720px}
+.badge-card{background:var(--paper);padding:40px 44px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.badge-logo-box{width:140px;height:60px;background:var(--sky-soft);display:flex;align-items:center;justify-content:center;border:1px solid var(--line)}
+.badge-logo-box span{font-family:var(--mono);font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--blue);text-align:center;padding:4px}
+.badge-title{font-size:15px;font-weight:700;color:var(--blue-dark)}
+.badge-sub{font-family:var(--mono);font-size:10px;letter-spacing:0.1em;color:var(--steel)}
+.badge-link{font-size:12px;font-weight:600;color:var(--blue);display:inline-flex;align-items:center;gap:4px}
+.badge-stars{font-size:28px;color:#f59e0b;letter-spacing:3px}
+.badge-score{font-size:22px;font-weight:700;color:var(--blue-dark)}
+.trust-note{margin-top:28px;font-size:14px;color:var(--muted);max-width:56ch}
+
+/* ── PATHWAYS ── */
+.path-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line);border:1px solid var(--line);margin-top:40px}
+.path-card{background:var(--paper);padding:36px 32px;display:flex;flex-direction:column;transition:background 0.2s}
+.path-card:hover{background:var(--sky-soft)}
+.path-icon{font-size:30px;margin-bottom:16px}
+.path-label{font-size:17px;font-weight:700;color:var(--blue-dark);margin-bottom:8px}
+.path-desc{font-size:14px;color:var(--muted);line-height:1.65;flex:1;margin-bottom:18px}
+.path-cta{font-family:var(--mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--blue);display:inline-flex;align-items:center;gap:6px}
+
+/* ── HIRING STRIP ── */
+.hiring-strip{background:var(--white);padding:28px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.strip-label{font-family:var(--mono);font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--steel);margin-bottom:14px}
+.strip-pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.strip-pill{font-size:12px;font-weight:600;padding:6px 14px;border:1.5px solid var(--line);color:var(--muted);cursor:pointer;transition:all 0.2s;background:var(--paper);border-radius:2px;font-family:var(--font)}
+.strip-pill:hover,.strip-pill.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.strip-sub{font-family:var(--mono);font-size:10px;letter-spacing:0.08em;color:var(--steel)}
+
+/* ── JOBS ── */
+.search-row{display:flex;gap:0;margin-bottom:16px}
+.search-row input{flex:1;padding:13px 18px;border:1.5px solid var(--line);border-right:none;outline:none;font-size:14px;font-family:var(--font);background:var(--paper);color:var(--night)}
+.search-row input:focus{border-color:var(--blue)}
+.search-row button{padding:13px 24px;background:var(--blue);color:#fff;border:none;font-size:13px;font-weight:700;cursor:pointer;font-family:var(--font);white-space:nowrap;transition:background 0.2s;border-radius:0}
+.search-row button:hover{background:var(--blue-dark)}
+.filter-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:40px}
+.filter-select{padding:9px 14px;border:1.5px solid var(--line);font-size:13px;font-family:var(--font);background:var(--paper);color:var(--night);outline:none;cursor:pointer;border-radius:0}
+.filter-select:focus{border-color:var(--blue)}
+.jobs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line);border:1px solid var(--line)}
+.job-card{background:var(--paper);padding:26px;transition:background 0.2s}
+.job-card:hover{background:var(--sky-soft)}
+.job-title{font-size:15px;font-weight:700;color:var(--blue-dark);margin-bottom:12px;line-height:1.3}
+.job-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.job-tag{font-family:var(--mono);font-size:10px;font-weight:500;padding:3px 8px;background:var(--sky-soft);color:var(--blue-dark);letter-spacing:0.06em}
+.job-tag.type{background:var(--white);color:var(--muted);border:1px solid var(--line)}
+.job-meta{font-family:var(--mono);font-size:10px;color:var(--steel);display:flex;align-items:center;gap:5px;margin-bottom:18px;letter-spacing:0.06em}
+.job-apply{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--blue);padding:7px 14px;background:var(--sky-soft);border-radius:2px;transition:all 0.2s}
+.job-apply:hover{background:var(--blue);color:#fff}
+
+/* ── LIFE AT TEYSEER ── */
+.life-sec{background:var(--blue-dark);padding:72px 0}
+.life-eye{font-family:var(--mono);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.45);display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.life-eye::before{content:"";width:10px;height:10px;background:rgba(255,255,255,0.35);transform:rotate(45deg);display:inline-block;flex-shrink:0}
+.life-h2{font-size:clamp(22px,2.4vw,34px);font-weight:700;color:#fff;margin-bottom:10px}
+.life-sub{font-size:15px;color:rgba(255,255,255,0.6);max-width:56ch;line-height:1.7;margin-bottom:44px}
+.video-placeholder{width:100%;aspect-ratio:16/7;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;margin-bottom:44px;position:relative;overflow:hidden}
+.video-placeholder::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,0.02) 0,rgba(255,255,255,0.02) 1px,transparent 1px,transparent 36px)}
+.play-btn{width:68px;height:68px;background:var(--blue);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background 0.2s;position:relative;z-index:1}
+.play-btn:hover{background:#3a52b0}
+.play-btn svg{width:24px;height:24px;fill:#fff;margin-left:5px}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(255,255,255,0.08)}
+.pillar{padding:28px;background:rgba(255,255,255,0.04)}
+.pillar-icon{font-size:26px;margin-bottom:12px}
+.pillar-title{font-size:15px;font-weight:700;color:#fff;margin-bottom:6px}
+.pillar-desc{font-size:13px;color:rgba(255,255,255,0.5);line-height:1.65}
+
+/* ── TESTIMONIALS ── */
+.carousel-wrap{overflow:hidden;margin-top:40px}
+.carousel-track{display:flex;gap:2px;transition:transform 0.4s ease}
+.test-card{background:var(--paper);border-right:1px solid var(--line);padding:32px;min-width:calc(33.333% - 2px);flex-shrink:0}
+.test-avatar{width:56px;height:56px;background:var(--sky-soft);margin-bottom:18px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:9px;color:var(--blue);letter-spacing:0.1em}
+.test-quote{font-size:15px;color:var(--night);line-height:1.7;margin-bottom:18px;font-style:italic}
+.test-name{font-size:14px;font-weight:700;color:var(--blue-dark);margin-bottom:2px}
+.test-role{font-family:var(--mono);font-size:10px;color:var(--steel);margin-bottom:10px;letter-spacing:0.08em}
+.test-pill{font-family:var(--mono);font-size:10px;padding:3px 8px;background:var(--sky-soft);color:var(--blue-dark);letter-spacing:0.06em}
+.carousel-controls{display:flex;align-items:center;justify-content:flex-start;gap:12px;margin-top:16px}
+.carousel-btn{width:38px;height:38px;border:1.5px solid var(--line);background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s;border-radius:0}
+.carousel-btn:hover{border-color:var(--blue);background:var(--sky-soft)}
+.carousel-btn svg{width:14px;height:14px;stroke:var(--night);fill:none;stroke-width:2}
+.dots{display:flex;gap:6px}
+.dot{width:8px;height:8px;background:var(--line);cursor:pointer;transition:background 0.2s;clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%)}
+.dot.active{background:var(--blue)}
+.test-note{font-family:var(--mono);font-size:10px;color:var(--steel);margin-top:20px;letter-spacing:0.06em}
+
+/* ── HIRING PROCESS ── */
+.process-wrap{margin-top:52px;position:relative}
+.process-line{position:absolute;top:28px;left:5%;right:5%;height:2px;background:var(--line);z-index:0}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative;z-index:2}
+.step{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 10px}
+.step-circle{width:56px;height:56px;background:var(--paper);border:2px solid var(--line);color:var(--muted);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;margin-bottom:16px;border-radius:0}
+.step.active .step-circle{background:var(--paper);border-color:var(--line);color:var(--muted)}
+.step.done .step-circle{background:var(--paper);border-color:var(--line);color:var(--muted)}
+.step-label{font-size:14px;font-weight:700;color:var(--blue-dark);margin-bottom:6px}
+.step-desc{font-size:12px;color:var(--muted);line-height:1.55}
+
+/* ── TALENT POOL ── */
+.talent-sec{background:var(--blue);padding:72px 0}
+.talent-eye{font-family:var(--mono);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.45);display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.talent-eye::before{content:"";width:10px;height:10px;background:rgba(255,255,255,0.35);transform:rotate(45deg);display:inline-block;flex-shrink:0}
+.talent-h2{font-size:clamp(22px,2.4vw,34px);font-weight:700;color:#fff;margin-bottom:10px}
+.talent-sub{font-size:15px;color:rgba(255,255,255,0.65);max-width:52ch;line-height:1.7;margin-bottom:40px}
+.talent-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:800px}
+.talent-form .full{grid-column:1/-1}
+.form-input{width:100%;padding:13px 16px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);color:#fff;font-size:14px;font-family:var(--font);outline:none;transition:border 0.2s;border-radius:0}
+.form-input::placeholder{color:rgba(255,255,255,0.4)}
+.form-input:focus{border-color:rgba(255,255,255,0.6)}
+.form-input option{color:var(--night);background:#fff}
+.drop-zone{width:100%;padding:28px;border:1.5px dashed rgba(255,255,255,0.25);display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;transition:border 0.2s;background:rgba(255,255,255,0.04)}
+.drop-zone:hover{border-color:rgba(255,255,255,0.6)}
+.drop-zone svg{width:32px;height:32px;stroke:rgba(255,255,255,0.45);fill:none;stroke-width:1.5}
+.drop-zone span{font-size:13px;color:rgba(255,255,255,0.5)}
+.form-submit{margin-top:4px;padding:13px 28px;background:#fff;color:var(--blue);font-size:13px;font-weight:700;border:none;cursor:pointer;font-family:var(--font);border-radius:3px;transition:background 0.2s}
+.form-submit:hover{background:var(--sky-soft)}
+
+/* ── CTA BAND ── */
+#cta{background:linear-gradient(135deg,#e4eaf6 0%,#d0d9ef 100%)}
+.cta-in{max-width:1320px;margin:0 auto;padding:52px 40px;display:flex;align-items:center;justify-content:space-between;gap:48px}
+.cta-h2{font-size:clamp(20px,2vw,30px);font-weight:700;color:var(--blue-dark);max-width:36ch;line-height:1.25;margin:0}
+.cta-btns{display:flex;align-items:center;gap:20px;flex-shrink:0;flex-wrap:wrap}
+.cta-btn-pri{padding:13px 26px;background:var(--blue-dark);color:#fff;font-size:13px;font-weight:700;border-radius:3px;text-decoration:none;white-space:nowrap;transition:background 0.2s}
+.cta-btn-pri:hover{background:var(--blue)}
+.cta-btn-sec{font-size:13px;font-weight:600;color:var(--blue-dark);text-decoration:none;white-space:nowrap;opacity:0.75}
+.cta-btn-sec:hover{opacity:1}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity 0.55s ease,transform 0.55s ease}
+.reveal.visible{opacity:1;transform:none}
+.rd1{transition-delay:0.08s}.rd2{transition-delay:0.16s}.rd3{transition-delay:0.24s}.rd4{transition-delay:0.32s}
+
+/* ── NAV RESET ── */
+<style id="tg-nav-reset">
+header nav a,header nav button,header button{pointer-events:none!important;cursor:default!important;background:transparent!important;background-color:transparent!important;border-radius:0!important;box-shadow:none!important}
+header nav,header nav *{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;border:none!important;position:static!important}
+</style>
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header style="background:#1a2e5a;padding:0 40px;display:block">
+  <div style="max-width:1320px;margin:0 auto;height:68px;display:flex;align-items:center;gap:40px">
+    <img src="img/teyseer-logo-full.png" alt="Teyseer Holding W.L.L." style="height:42px;width:auto;object-fit:contain;display:block;filter:brightness(0) invert(1);flex-shrink:0" />
+    <nav style="display:flex;align-items:center;gap:4px;margin-left:auto;flex-shrink:0">
+      <a href="#" style="font-size:13.5px;color:rgba(255,255,255,0.75);text-decoration:none;padding:8px 12px;white-space:nowrap;pointer-events:none;font-family:var(--font)">Home</a>
+      <a href="#" style="font-size:13.5px;color:rgba(255,255,255,0.75);text-decoration:none;padding:8px 12px;white-space:nowrap;pointer-events:none;font-family:var(--font);display:inline-flex;align-items:center;gap:4px">About Us <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 4l3 3 3-3" stroke="rgba(255,255,255,0.7)" stroke-width="1.4" stroke-linecap="round"/></svg></a>
+      <a href="#" style="font-size:13.5px;color:rgba(255,255,255,0.75);text-decoration:none;padding:8px 12px;white-space:nowrap;pointer-events:none;font-family:var(--font);display:inline-flex;align-items:center;gap:4px">Group Companies <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 4l3 3 3-3" stroke="rgba(255,255,255,0.7)" stroke-width="1.4" stroke-linecap="round"/></svg></a>
+      <a href="#" style="font-size:13.5px;color:rgba(255,255,255,0.75);text-decoration:none;padding:8px 12px;white-space:nowrap;pointer-events:none;font-family:var(--font);display:inline-flex;align-items:center;gap:4px">Teyseer Verticals <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 4l3 3 3-3" stroke="rgba(255,255,255,0.7)" stroke-width="1.4" stroke-linecap="round"/></svg></a>
+      <a href="#" style="font-size:13.5px;color:rgba(255,255,255,0.75);text-decoration:none;padding:8px 12px;white-space:nowrap;pointer-events:none;font-family:var(--font)">News</a>
+      <a href="#" style="font-size:13.5px;color:rgba(255,255,255,0.75);text-decoration:none;padding:8px 12px;white-space:nowrap;pointer-events:none;font-family:var(--font)">Contact Us</a>
+    </nav>
+    <div style="display:flex;align-items:center;flex-shrink:0;border-left:1px solid rgba(255,255,255,0.2);padding-left:16px">
+      <button style="background:none;border:none;cursor:default;color:rgba(255,255,255,0.75);padding:8px 10px;display:inline-flex;align-items:center;gap:5px;font-size:13px;font-family:var(--font);pointer-events:none"><svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="6.5" cy="6.5" r="4.5"/><path d="M10 10l3 3"/></svg>Search</button>
+      <div style="width:1px;height:20px;background:rgba(255,255,255,0.2);margin:0 4px"></div>
+      <button style="background:none;border:none;cursor:default;color:rgba(255,255,255,0.75);padding:8px 10px;display:inline-flex;align-items:center;gap:4px;font-size:13px;font-family:var(--font);pointer-events:none"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>En</button>
+      <div style="width:1px;height:20px;background:rgba(255,255,255,0.2);margin:0 4px"></div>
+      <button style="background:none;border:none;cursor:default;color:rgba(255,255,255,0.75);padding:8px 10px;display:inline-flex;align-items:center;font-family:var(--font);pointer-events:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="5" r="2"/><path d="M12 7v5m0 0l-4 5m4-5l4 5M8 12H5m14 0h-3"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<!-- 1. HERO -->
+<section class="hero-banner">
+  <div class="hero-in">
+    <div class="hero-eye reveal">Careers — Teyseer Group</div>
+    <h1 class="hero-h1 reveal">Build Your Future With Teyseer.</h1>
+    <p class="hero-sub reveal">Join one of Qatar's most established and diversified groups — 57 years of growth, 18 companies, endless opportunity.</p>
+    <div class="hero-btns reveal">
+      <a class="btn-pri" href="#jobs">Explore Roles →</a>
+      <a class="btn-sec" href="#talent">Join Talent Community →</a>
+    </div>
+  </div>
+</section>
+
+<!-- 6. LIFE AT TEYSEER -->
+<section class="life-sec" id="life">
+  <div class="wrap">
+    <div class="life-eye reveal">Life at Teyseer</div>
+    <h2 class="life-h2 reveal">What It's Like to Work at Teyseer.</h2>
+    <p class="life-sub reveal">From our showroom floors to our server rooms — see how our people drive Qatar forward.</p>
+    <div class="video-placeholder reveal">
+      <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21" /></svg></div>
+    </div>
+    <div class="pillars">
+      <div class="pillar reveal">
+        <div class="pillar-icon">🌱</div>
+        <div class="pillar-title">Growth &amp; Learning</div>
+        <p class="pillar-desc">Structured development programmes across all five verticals — from graduate rotations to specialist certifications.</p>
+      </div>
+      <div class="pillar reveal rd1">
+        <div class="pillar-icon">🤝</div>
+        <div class="pillar-title">Inclusive Culture</div>
+        <p class="pillar-desc">A team of 10,000+ from across the globe, united by a shared commitment to Qatar's growth and progress.</p>
+      </div>
+      <div class="pillar reveal rd2">
+        <div class="pillar-icon">🏆</div>
+        <div class="pillar-title">Performance Rewarded</div>
+        <p class="pillar-desc">Recognition and advancement built into our DNA — we celebrate excellence at every level of the organisation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. TRUST -->
+<section class="sec" style="background:var(--paper)" id="trust">
+  <div class="wrap">
+    <div class="sec-eye reveal">Recognition</div>
+    <h2 class="sec-h2 reveal">A Certified Great Place to Work.</h2>
+    <p class="sec-sub reveal" style="margin-bottom:24px">Recognised for our culture, leadership, and commitment to employee growth.</p>
+    <div class="divider reveal"></div>
+    <div class="badge-row reveal">
+      <div class="badge-card">
+        <div class="badge-logo-box"><span>GREAT PLACE TO WORK®</span></div>
+        <div class="badge-title">Great Place to Work® Certified</div>
+        <div class="badge-sub">MIDDLE EAST · APRIL 2026</div>
+        <a class="badge-link" href="https://greatplacetowork.me/certified-organization/teyseer-holding/" target="_blank">View Certification ↗</a>
+      </div>
+      <div class="badge-card">
+        <div class="badge-stars">★★★★☆</div>
+        <div class="badge-score">4.2 / 5 on Glassdoor</div>
+        <div class="badge-sub">84% WOULD RECOMMEND · 41 REVIEWS</div>
+        <a class="badge-link" href="https://www.glassdoor.com/Reviews/Teyseer-Doha-Reviews-EI_IE349207.0,7_IL.8,12_IM1180.htm" target="_blank">Read Reviews ↗</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 7. TESTIMONIALS -->
+<section class="sec" style="background:var(--paper)" id="testimonials">
+  <div class="wrap">
+    <div class="sec-eye reveal">Our People</div>
+    <h2 class="sec-h2 reveal">Hear From the Team.</h2>
+    <div class="divider reveal"></div>
+    <div class="carousel-wrap">
+      <div class="carousel-track" id="carouselTrack" style="border:1px solid var(--line)">
+        <div class="test-card">
+          <div class="test-avatar">PHOTO TBC</div>
+          <p class="test-quote">"Teyseer gave me a career — not just a job. The rotational programme exposed me to four different divisions in two years. I came in as a graduate and now I'm leading a team."</p>
+          <div class="test-name">Employee Name TBC</div>
+          <div class="test-role">OPERATIONS MANAGER · 6 YEARS AT TEYSEER</div>
+          <span class="test-pill">Automotive</span>
+        </div>
+        <div class="test-card">
+          <div class="test-avatar">PHOTO TBC</div>
+          <p class="test-quote">"The scale of projects here is unlike anywhere else in Qatar. Working on enterprise IT for government entities right out of university — that's rare. The team culture made it even better."</p>
+          <div class="test-name">Employee Name TBC</div>
+          <div class="test-role">SOLUTIONS ARCHITECT · 4 YEARS AT TEYSEER</div>
+          <span class="test-pill">IT</span>
+        </div>
+        <div class="test-card">
+          <div class="test-avatar">PHOTO TBC</div>
+          <p class="test-quote">"What I value most is the trust the leadership puts in its people. I was given real responsibility early on and supported to grow. Teyseer genuinely invests in its employees."</p>
+          <div class="test-name">Employee Name TBC</div>
+          <div class="test-role">PROJECT ENGINEER · 3 YEARS AT TEYSEER</div>
+          <span class="test-pill">Contracting</span>
+        </div>
+      </div>
+    </div>
+    <div class="carousel-controls">
+      <button class="carousel-btn" onclick="slideCarousel(-1)"><svg viewBox="0 0 16 16"><polyline points="10,3 5,8 10,13"/></svg></button>
+      <div class="dots">
+        <div class="dot active" onclick="goToDot(0)"></div>
+        <div class="dot" onclick="goToDot(1)"></div>
+        <div class="dot" onclick="goToDot(2)"></div>
+      </div>
+      <button class="carousel-btn" onclick="slideCarousel(1)"><svg viewBox="0 0 16 16"><polyline points="6,3 11,8 6,13"/></svg></button>
+    </div>
+    <div class="test-note">— Testimonial content to be supplied by client — 3 employees across different verticals recommended</div>
+  </div>
+</section>
+
+<!-- CURRENTLY HIRING STRIP -->
+<div class="hiring-strip" id="hiring">
+  <div class="wrap">
+    <div class="strip-label">Currently Hiring Across</div>
+    <div class="strip-pills">
+      <button class="strip-pill active" onclick="filterJobs('all',this)">All Verticals</button>
+      <button class="strip-pill" onclick="filterJobs('auto',this)">Automotive</button>
+      <button class="strip-pill" onclick="filterJobs('it',this)">Information Technology</button>
+      <button class="strip-pill" onclick="filterJobs('constr',this)">Contracting</button>
+      <button class="strip-pill" onclick="filterJobs('mfg',this)">Manufacturing &amp; Fabrication</button>
+      <button class="strip-pill" onclick="filterJobs('bm',this)">Building Materials</button>
+      <button class="strip-pill" onclick="filterJobs('fm',this)">Facility Management</button>
+    </div>
+    <div class="strip-sub">Opportunities available across all five verticals and 18 companies</div>
+  </div>
+</div>
+
+<!-- 5. JOBS -->
+<section class="sec" style="background:var(--paper)" id="jobs">
+  <div class="wrap">
+    <div class="sec-eye reveal">Open Roles</div>
+    <h2 class="sec-h2 reveal">Browse Current Opportunities.</h2>
+    <div class="divider reveal"></div>
+    <div class="filter-row reveal">
+      <select class="filter-select" id="filterVertical"><option value="all">Vertical — All</option><option value="auto">Automotive</option><option value="it">Information Technology</option><option value="constr">Contracting</option><option value="mfg">Manufacturing</option><option value="bm">Building Materials</option><option value="fm">Facility Management</option></select>
+      <select class="filter-select" id="filterType"><option value="all">Type — All</option><option value="full">Full-time</option><option value="intern">Internship</option><option value="grad">Graduate Programme</option></select>
+    </div>
+    <div class="search-row reveal">
+      <input type="text" id="jobSearch" placeholder="Search by job title, keyword…" oninput="renderJobs()" />
+      <button onclick="renderJobs()">Search Roles →</button>
+    </div>
+    <div class="jobs-grid" id="jobsGrid"></div>
+    <div id="jobsEmpty" style="display:none;padding:40px;text-align:center;background:var(--paper);border:1px solid var(--line);font-family:var(--mono);font-size:11px;letter-spacing:0.1em;color:var(--steel);text-transform:uppercase">No roles match your filters — try broadening your search</div>
+    <div style="margin-top:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+      <div id="jobsCount" style="font-family:var(--mono);font-size:11px;letter-spacing:0.1em;color:var(--steel);text-transform:uppercase"></div>
+      <a class="job-apply" href="#talent" style="display:inline-flex">Don't see your role? Join Talent Community →</a>
+    </div>
+  </div>
+</section>
+
+<!-- 4. PATHWAYS -->
+<section class="sec" style="background:var(--white)" id="pathways">
+  <div class="wrap">
+    <div class="sec-eye reveal">Career Pathways</div>
+    <h2 class="sec-h2 reveal">Find Your Path at Teyseer.</h2>
+    <p class="sec-sub reveal">Whether you're just starting out or an established expert, there is a place for you across our 18 companies and five verticals.</p>
+    <div class="divider reveal"></div>
+    <div class="path-grid">
+      <div class="path-card reveal">
+        <div class="path-icon">🎓</div>
+        <div class="path-label">Graduate Programme</div>
+        <p class="path-desc">Structured 2-year rotational development programme for fresh graduates across all verticals — designed to shape the next generation of Teyseer leaders.</p>
+        <span class="path-cta">Learn More →</span>
+      </div>
+
+      <div class="path-card reveal rd2">
+        <div class="path-icon">🔬</div>
+        <div class="path-label">Internships</div>
+        <p class="path-desc">Hands-on 3–6 month placements across Teyseer's 18 companies for undergraduate students — real work, real projects, real experience.</p>
+        <span class="path-cta">Learn More →</span>
+      </div>
+      <div class="path-card reveal rd3">
+        <div class="path-icon">💼</div>
+        <div class="path-label">Expert &amp; Senior Roles</div>
+        <p class="path-desc">Specialist and leadership positions for experienced professionals across all five sectors — where your expertise meets meaningful challenge.</p>
+        <span class="path-cta">Learn More →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. HIRING PROCESS -->
+<section class="sec" style="background:var(--white)" id="process">
+  <div class="wrap">
+    <div class="sec-eye reveal">How It Works</div>
+    <h2 class="sec-h2 reveal">Our Hiring Process.</h2>
+    <div class="divider reveal"></div>
+    <div class="process-wrap reveal">
+      <div class="process-line"></div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-circle">1</div>
+          <div class="step-label">Apply</div>
+          <p class="step-desc">Submit your CV or application online through our careers portal</p>
+        </div>
+        <div class="step">
+          <div class="step-circle">2</div>
+          <div class="step-label">Review</div>
+          <p class="step-desc">Our HR team screens your profile within 5 working days</p>
+        </div>
+        <div class="step">
+          <div class="step-circle">3</div>
+          <div class="step-label">Interview</div>
+          <p class="step-desc">One or two rounds depending on the role and seniority level</p>
+        </div>
+        <div class="step">
+          <div class="step-circle">4</div>
+          <div class="step-label">Assessment</div>
+          <p class="step-desc">Role-specific task, technical test, or panel evaluation</p>
+        </div>
+        <div class="step">
+          <div class="step-circle">5</div>
+          <div class="step-label">Offer</div>
+          <p class="step-desc">Welcome to the Teyseer family — your journey begins here</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. TALENT POOL -->
+<section class="talent-sec" id="talent">
+  <div class="wrap">
+    <div class="talent-eye reveal">Join Our Talent Community</div>
+    <h2 class="talent-h2 reveal">Don't See the Right Role?</h2>
+    <p class="talent-sub reveal">Join Our Talent Community and we'll reach out when the right opportunity arises across our 18 companies.</p>
+    <form class="talent-form reveal" onsubmit="return false">
+      <input class="form-input" type="text" placeholder="Full Name" />
+      <input class="form-input" type="email" placeholder="Email Address" />
+      <input class="form-input" type="tel" placeholder="Phone Number" />
+      <select class="form-input"><option value="" disabled selected>Vertical of Interest</option><option>Automotive</option><option>Information Technology</option><option>Contracting</option><option>Manufacturing &amp; Fabrication</option><option>Building Materials</option><option>Facility Management</option></select>
+      <div class="full">
+        <div class="drop-zone" id="dropZone">
+          <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span>Drag &amp; drop your CV here, or click to browse</span>
+          <span style="font-family:var(--mono);font-size:10px;color:rgba(255,255,255,0.3);letter-spacing:0.08em">PDF OR DOC · MAX 5MB</span>
+        </div>
+      </div>
+      <div class="full"><button class="form-submit">Submit to Talent Community →</button></div>
+    </form>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-in">
+    <h2 class="cta-h2">Ready to Join Qatar's Most Trusted Group?</h2>
+    <div class="cta-btns">
+      <a class="cta-btn-pri" href="#jobs">Browse Open Roles →</a>
+      <a class="cta-btn-sec" href="#talent">Join Talent Community →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background:#0B1329;color:#fff;font-family:var(--font)">
+  <div style="max-width:1320px;margin:0 auto;padding:60px 40px 48px;display:flex;gap:64px;align-items:flex-start">
+    <div style="width:300px;flex-shrink:0">
+      <img src="img/teyseer-logo-full.png" alt="Teyseer Holding W.L.L." style="height:36px;width:auto;object-fit:contain;filter:brightness(0) invert(1);margin-bottom:18px;display:block" />
+      <p style="font-size:13px;color:rgba(255,255,255,0.45);line-height:1.7">Building Qatar for over 57 years. A diversified holding group spanning automotive, IT, contracting, manufacturing, and building materials.</p>
+    </div>
+    <div style="flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:40px">
+      <div>
+        <h4 style="font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:16px">Company</h4>
+        <a href="#" style="display:block;font-size:13px;color:rgba(255,255,255,0.65);text-decoration:none;margin-bottom:10px;transition:color 0.2s">About Teyseer</a>
+        <a href="#" style="display:block;font-size:13px;color:rgba(255,255,255,0.65);text-decoration:none;margin-bottom:10px">Our History</a>
+        <a href="#" style="display:block;font-size:13px;color:rgba(255,255,255,0.65);text-decoration:none;margin-bottom:10px">Leadership</a>
+        <a href="#" style="display:block;font-size:13px;color:rgba(255,255,255,0.65);text-decoration:none;margin-bottom:10px">Sustainability</a>
+      </div>
+      <div>
+        <h4 style="font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:16px">Sectors</h4>
+        <a href="#" style="display:block;font-size:13px;color:rgba(255,255,255,0.65);text-decoration:none;margin-bottom:10px">Automotive</a>
+        <a href="#" style="display:block;font-size:13px;color:rgba(255,255,255,0.65);text-decoration:none;margin-bottom:10px">Information Technology</a>
+        <a href="#" style="display:block;font-size:13px;color:rgba(255,255,255,0.65);text-decoration:none;margin-bottom:10px">Contracting</a>
+        <a href="#" style="display:block;font-size:13px;color:rgba(255,255,255,0.65);text-decoration:none;margin-bottom:10px">Manufacturing</a>
+      </div>
+      <div>
+        <h4 style="font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:16px">Contact</h4>
+        <a href="#" style="display:block;font-size:13px;color:rgba(255,255,255,0.65);text-decoration:none;margin-bottom:10px">Contact Us</a>
+        <a href="#" style="display:block;font-size:13px;color:rgba(255,255,255,0.65);text-decoration:none;margin-bottom:10px">Careers</a>
+        <a href="https://teyseergroup.com" target="_blank" style="display:block;font-size:13px;color:rgba(255,255,255,0.65);text-decoration:none;margin-bottom:10px">teyseergroup.com</a>
+        <a href="#" style="display:block;font-size:13px;color:rgba(255,255,255,0.65);text-decoration:none;margin-bottom:10px">Partner With Us</a>
+      </div>
+    </div>
+  </div>
+  <div style="border-top:1px solid rgba(255,255,255,0.08);max-width:1320px;margin:0 auto;padding:20px 40px;display:flex;align-items:center;justify-content:space-between">
+    <div style="font-family:var(--mono);font-size:11px;color:rgba(255,255,255,0.3);letter-spacing:0.06em">© 2025 TEYSEER HOLDING W.L.L. ALL RIGHTS RESERVED.</div>
+    <div style="display:flex;gap:12px">
+      <a href="https://www.linkedin.com/company/teyseer-group" target="_blank" style="width:32px;height:32px;border:1px solid rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;text-decoration:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="rgba(255,255,255,0.55)"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+      <a href="#" target="_blank" style="width:32px;height:32px;border:1px solid rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;text-decoration:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="rgba(255,255,255,0.55)"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+      <a href="#" target="_blank" style="width:32px;height:32px;border:1px solid rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;text-decoration:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Reveal
+const obs = new IntersectionObserver(entries => entries.forEach(e => { if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);} }), {threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// Carousel
+let ci = 0;
+const track = document.getElementById('carouselTrack');
+const dots = document.querySelectorAll('.dot');
+function updateCarousel() {
+  const cards = track.querySelectorAll('.test-card');
+  const w = cards[0] ? cards[0].offsetWidth + 2 : 0;
+  track.style.transform = 'translateX(-' + (ci * w) + 'px)';
+  dots.forEach((d,i) => d.classList.toggle('active', i===ci));
+}
+function slideCarousel(dir) {
+  const max = track.querySelectorAll('.test-card').length - 1;
+  ci = Math.max(0, Math.min(max, ci + dir));
+  updateCarousel();
+}
+function goToDot(i) { ci = i; updateCarousel(); }
+
+// Jobs data
+const JOBS = [
+  {id:1, title:'Service Advisor — Suzuki After-Sales', vertical:'auto', vertLabel:'Automotive', type:'full', typeLabel:'Full-time', dept:'After-Sales', location:'Airport Road, Doha', posted:'Posted 2 days ago'},
+  {id:2, title:'Sales Executive — GWM & Peugeot', vertical:'auto', vertLabel:'Automotive', type:'full', typeLabel:'Full-time', dept:'Sales', location:'Salwa Road Showroom', posted:'Posted 5 days ago'},
+  {id:3, title:'Fleet Operations Coordinator', vertical:'auto', vertLabel:'Automotive', type:'full', typeLabel:'Full-time', dept:'Operations', location:'Teyseer Rent A Car HQ', posted:'Posted 1 week ago'},
+  {id:4, title:'Pre-Sales Engineer — Dell Infrastructure', vertical:'it', vertLabel:'IT', type:'full', typeLabel:'Full-time', dept:'Pre-Sales', location:'Old Airport Road, Doha', posted:'Posted 3 days ago'},
+  {id:5, title:'Cybersecurity Analyst — Palo Alto', vertical:'it', vertLabel:'IT', type:'full', typeLabel:'Full-time', dept:'Security', location:'Old Airport Road, Doha', posted:'Posted 1 week ago'},
+  {id:6, title:'Cloud Solutions Architect', vertical:'it', vertLabel:'IT', type:'full', typeLabel:'Full-time', dept:'Infrastructure', location:'Computer Arabia HQ', posted:'Posted 2 weeks ago'},
+  {id:7, title:'Site Engineer — Civil & Structural', vertical:'constr', vertLabel:'Contracting', type:'full', typeLabel:'Full-time', dept:'Engineering', location:'Industrial Area, Doha', posted:'Posted 4 days ago'},
+  {id:8, title:'Project Manager — Infrastructure', vertical:'constr', vertLabel:'Contracting', type:'full', typeLabel:'Full-time', dept:'Project Management', location:'Industrial Area, Doha', posted:'Posted 1 week ago'},
+  {id:9, title:'Quantity Surveyor', vertical:'constr', vertLabel:'Contracting', type:'full', typeLabel:'Full-time', dept:'Commercial', location:'Doha, Qatar', posted:'Posted 2 weeks ago'},
+  {id:10, title:'Graduate Trainee — Manufacturing & Operations', vertical:'mfg', vertLabel:'Manufacturing', type:'grad', typeLabel:'Graduate Programme', dept:'Operations', location:'Industrial Area, Doha', posted:'Posted 3 days ago'},
+  {id:11, title:'HSE Officer — Safety Equipment', vertical:'mfg', vertLabel:'Manufacturing', type:'full', typeLabel:'Full-time', dept:'HSE', location:'Industrial Area, Doha', posted:'Posted 1 week ago'},
+  {id:12, title:'Procurement Coordinator — Building Materials', vertical:'bm', vertLabel:'Building Materials', type:'full', typeLabel:'Full-time', dept:'Procurement', location:'Doha, Qatar', posted:'Posted 5 days ago'},
+  {id:13, title:'Internship — Business Development', vertical:'it', vertLabel:'IT', type:'intern', typeLabel:'Internship', dept:'Business Development', location:'Doha, Qatar', posted:'Posted 1 week ago'},
+  {id:14, title:'Facilities Manager — HVAC & MEP', vertical:'fm', vertLabel:'Facility Management', type:'full', typeLabel:'Full-time', dept:'Facilities', location:'Al Muntazah, Doha', posted:'Posted 3 days ago'},
+];
+
+function renderJobs() {
+  const q = (document.getElementById('jobSearch')||{value:''}).value.toLowerCase();
+  const v = (document.getElementById('filterVertical')||{value:'all'}).value;
+  const t = (document.getElementById('filterType')||{value:'all'}).value;
+  const filtered = JOBS.filter(j => {
+    const matchQ = !q || j.title.toLowerCase().includes(q) || j.dept.toLowerCase().includes(q);
+    const matchV = v==='all' || j.vertical===v;
+    const matchT = t==='all' || j.type===t;
+    return matchQ && matchV && matchT;
+  });
+  const grid = document.getElementById('jobsGrid');
+  const empty = document.getElementById('jobsEmpty');
+  const count = document.getElementById('jobsCount');
+  if(!grid) return;
+  if(filtered.length===0){
+    grid.style.display='none';
+    empty.style.display='block';
+    count.textContent='';
+  } else {
+    grid.style.display='';
+    empty.style.display='none';
+    count.textContent = filtered.length + ' role' + (filtered.length!==1?'s':'') + ' found';
+    grid.innerHTML = filtered.map(j => `
+      <div class="job-card">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:10px">
+          <div class="job-title" style="margin:0">${j.title}</div>
+        </div>
+        <div class="job-tags"><span class="job-tag">${j.vertLabel}</span><span class="job-tag type">${j.typeLabel}</span></div>
+        <div class="job-meta" style="margin-bottom:6px">📍 ${j.location}</div>
+        <div class="job-meta" style="margin-bottom:16px">${j.posted}</div>
+        <span class="job-apply" style="cursor:default">Apply →</span>
+      </div>
+    `).join('');
+  }
+}
+
+// Wire up filters
+['filterVertical','filterType'].forEach(id => {
+  const el = document.getElementById(id);
+  if(el) el.addEventListener('change', renderJobs);
+});
+renderJobs();
+
+// Filter strip pills
+function filterJobs(v, el) {
+  document.querySelectorAll('.strip-pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  const sel = document.getElementById('filterVertical');
+  if(sel){ sel.value = v; }
+  renderJobs();
+}
+
+// Drop zone
+const dz = document.getElementById('dropZone');
+if(dz){
+  dz.addEventListener('dragover', e => { e.preventDefault(); dz.style.borderColor='rgba(255,255,255,0.7)'; });
+  dz.addEventListener('dragleave', () => { dz.style.borderColor='rgba(255,255,255,0.25)'; });
+  dz.addEventListener('drop', e => { e.preventDefault(); dz.style.borderColor='rgba(255,255,255,0.25)'; const f=e.dataTransfer.files[0]; if(f) dz.querySelector('span').textContent=f.name; });
+}
+</script>
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 56"><rect width="80" height="20" fill="#2A3C8E"/><text x="6" y="13" font-family="sans-serif" font-size="7" font-weight="bold" fill="white">Careers</text><rect y="20" width="80" height="36" fill="#F4F3EF"/><rect x="4" y="26" width="22" height="14" fill="none" stroke="#2A3C8E" stroke-width="0.8" opacity="0.4"/><rect x="30" y="26" width="22" height="14" fill="none" stroke="#2A3C8E" stroke-width="0.8" opacity="0.4"/><rect x="56" y="26" width="20" height="14" fill="none" stroke="#2A3C8E" stroke-width="0.8" opacity="0.4"/></svg></template>
+</body>
+</html>

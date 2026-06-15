@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Open Roles — Teyseer Group Careers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--blue:#2A3C8E;--blue-dark:#1F2D6B;--sky:#DCE5F2;--night:#2A2A2A;--white:#F4F3EF;--paper:#FFFFFF;--line:#DAD8D0;--line-soft:#E8E6DF;--muted:#5C5C66;--steel:#A6A8BA;--font:"Cabin",system-ui,sans-serif;--mono:"JetBrains Mono",monospace}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--white);color:var(--night);-webkit-font-smoothing:antialiased;line-height:1.6}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1320px;margin:0 auto;padding:0 40px}
+
+/* HERO */
+.hero{background:var(--blue);padding:44px 0 36px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:360px;height:360px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Crect x='110' y='110' width='100' height='100' transform='rotate(45 160 160)' fill='none' stroke='white' stroke-opacity='0.08' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat center;pointer-events:none}
+.hero-in{max-width:1320px;margin:0 auto;padding:0 40px;position:relative;z-index:1}
+.hero-bread{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.hero-bread a{color:rgba(255,255,255,.65)}
+.hero-bread span{color:rgba(255,255,255,.25)}
+.hero-h1{font-size:clamp(26px,3vw,38px);font-weight:700;color:#fff;letter-spacing:-.02em;line-height:1.05;margin-bottom:8px}
+.hero-sub{font-size:14px;color:rgba(255,255,255,.65);max-width:52ch}
+
+/* FILTER BAR */
+.filter-bar{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.filter-in{max-width:1320px;margin:0 auto;padding:0 40px;display:flex;align-items:center;gap:12px;height:60px;overflow-x:auto}
+.f-search{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);padding:8px 14px;background:var(--paper);min-width:200px;flex-shrink:0}
+.f-search svg{width:13px;height:13px;stroke:var(--steel);fill:none;flex-shrink:0}
+.f-search input{border:none;outline:none;font-size:13px;font-family:var(--font);background:transparent;color:var(--night);width:150px}
+.f-select{padding:8px 12px;border:1.5px solid var(--line);font-size:12px;font-family:var(--font);background:var(--paper);color:var(--night);outline:none;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.f-select:focus{border-color:var(--blue)}
+.f-count{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--steel);margin-left:auto;white-space:nowrap;flex-shrink:0}
+.f-clear{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);background:none;border:none;cursor:pointer;padding:0;white-space:nowrap;flex-shrink:0}
+
+/* MAIN 3-COL */
+.main3{max-width:1320px;margin:0 auto;padding:0 40px;display:grid;grid-template-columns:260px 1fr 300px;gap:0;min-height:80vh;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+
+/* LEFT: job list */
+.job-sidebar{border-right:1px solid var(--line);overflow-y:auto;max-height:calc(100vh - 130px);position:sticky;top:60px}
+.job-item{padding:16px 18px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .15s;border-left:3px solid transparent}
+.job-item:hover{background:var(--sky)}
+.job-item.active{background:var(--sky);border-left-color:var(--blue)}
+.ji-vert{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);background:var(--sky);padding:2px 6px;border-radius:2px;display:inline-flex;align-self:flex-start;margin-bottom:5px}
+.ji-title{font-size:13px;font-weight:700;color:var(--blue-dark);line-height:1.3;margin-bottom:4px}
+.ji-meta{font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--steel)}
+.ji-type{display:inline;font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:1px 5px;margin-left:4px}
+.no-jobs-msg{padding:40px;text-align:center;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--steel)}
+
+/* MIDDLE: detail */
+.job-detail{padding:32px 36px;border-right:1px solid var(--line)}
+.jd-chip{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);background:var(--sky);padding:3px 8px;border-radius:2px;display:inline-flex;margin-bottom:14px}
+.jd-title{font-size:clamp(20px,2vw,28px);font-weight:700;color:var(--blue-dark);line-height:1.2;margin-bottom:14px}
+.jd-meta-row{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.jd-meta-item{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--steel)}
+.jd-meta-item svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:1.8}
+.jd-apply{display:inline-flex;align-items:center;gap:6px;padding:12px 24px;background:var(--blue);color:#fff;font-size:13px;font-weight:700;border:none;cursor:pointer;font-family:var(--font);border-radius:3px;margin-bottom:28px;transition:background .2s}
+.jd-apply:hover{background:var(--blue-dark)}
+.jd-section-title{font-size:15px;font-weight:700;color:var(--blue-dark);margin-bottom:10px;margin-top:22px}
+.jd-body p{font-size:14px;color:var(--muted);line-height:1.75;margin-bottom:12px}
+.jd-body ul{margin:0 0 14px 0;list-style:none;display:flex;flex-direction:column;gap:7px}
+.jd-body li{font-size:14px;color:var(--muted);padding-left:14px;position:relative;line-height:1.6}
+.jd-body li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;background:var(--blue);transform:rotate(45deg)}
+.jd-divider{width:100%;height:1px;background:var(--line);margin:20px 0}
+.skill-chip{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;background:var(--sky);color:var(--blue-dark);border-radius:2px}
+
+/* RIGHT: insights */
+.insights-panel{padding:24px 20px;position:sticky;top:60px;max-height:calc(100vh - 60px);overflow-y:auto}
+.ip-head{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);display:flex;align-items:center;gap:6px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.ip-head::before{content:"";width:8px;height:8px;background:var(--blue);transform:rotate(45deg);display:inline-block}
+.ip-sec-title{font-size:12px;font-weight:700;color:var(--blue-dark);margin-bottom:10px;margin-top:16px}
+.skill-bar-ins{margin-bottom:8px}
+.sbr{font-size:11px;color:var(--muted);margin-bottom:3px;display:flex;justify-content:space-between}
+.sb-track{height:3px;background:var(--line);border-radius:2px;overflow:hidden}
+.sb-fill{height:100%;background:var(--blue);border-radius:2px}
+.prev-role-item{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);padding:5px 6px;background:var(--white);border:1px solid var(--line);margin-bottom:5px}
+.prev-role-item::before{content:"";width:4px;height:4px;background:var(--blue);transform:rotate(45deg);flex-shrink:0}
+.ip-divider{width:100%;height:1px;background:var(--line);margin:14px 0}
+.sim-job{padding:10px 8px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .15s}
+.sim-job:hover{background:var(--sky)}
+.sim-job-title{font-size:12px;font-weight:700;color:var(--blue-dark);line-height:1.3;margin-bottom:4px}
+.sim-job-meta{font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--steel)}
+
+/* CTA */
+#cta{background:linear-gradient(135deg,#e4eaf6 0%,#d0d9ef 100%)}
+.cta-in{max-width:1320px;margin:0 auto;padding:52px 40px;display:flex;align-items:center;justify-content:space-between;gap:48px}
+.cta-h2{font-size:clamp(20px,2vw,30px);font-weight:700;color:var(--blue-dark);max-width:36ch;line-height:1.25;margin:0}
+.cta-btns{display:flex;align-items:center;gap:20px;flex-shrink:0}
+.cta-btn-pri{padding:13px 26px;background:var(--blue-dark);color:#fff;font-size:13px;font-weight:700;border-radius:3px}
+.cta-btn-sec{font-size:13px;font-weight:600;color:var(--blue-dark);opacity:.75}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header style="background:#2A3C8E;padding:0 40px;display:block">
+  <div style="max-width:1320px;margin:0 auto;height:68px;display:flex;align-items:center;gap:40px">
+    <img src="img/teyseer-logo-full.png" alt="Teyseer Holding W.L.L." style="height:42px;width:auto;object-fit:contain;display:block;filter:brightness(0) invert(1);flex-shrink:0" />
+    <nav style="display:flex;align-items:center;gap:4px;margin-left:auto;flex-shrink:0">
+      <a href="#" style="font-size:13.5px;color:rgba(255,255,255,0.75);text-decoration:none;padding:8px 12px;white-space:nowrap;font-family:system-ui,sans-serif">Home</a>
+      <a href="#" style="font-size:13.5px;color:rgba(255,255,255,0.75);text-decoration:none;padding:8px 12px;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;font-family:system-ui,sans-serif">About Us <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 4l3 3 3-3" stroke="rgba(255,255,255,0.7)" stroke-width="1.4" stroke-linecap="round"/></svg></a>
+      <a href="#" style="font-size:13.5px;color:rgba(255,255,255,0.75);text-decoration:none;padding:8px 12px;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;font-family:system-ui,sans-serif">Group Companies <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 4l3 3 3-3" stroke="rgba(255,255,255,0.7)" stroke-width="1.4" stroke-linecap="round"/></svg></a>
+      <a href="#" style="font-size:13.5px;color:rgba(255,255,255,0.75);text-decoration:none;padding:8px 12px;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;font-family:system-ui,sans-serif">Teyseer Verticals <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 4l3 3 3-3" stroke="rgba(255,255,255,0.7)" stroke-width="1.4" stroke-linecap="round"/></svg></a>
+      <a href="#" style="font-size:13.5px;color:rgba(255,255,255,0.75);text-decoration:none;padding:8px 12px;white-space:nowrap;font-family:system-ui,sans-serif">News</a>
+      <a href="#" style="font-size:13.5px;color:rgba(255,255,255,0.75);text-decoration:none;padding:8px 12px;white-space:nowrap;font-family:system-ui,sans-serif">Contact Us</a>
+    </nav>
+    <div style="display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,0.25);border-radius:999px;overflow:hidden;flex-shrink:0">
+      <button style="background:transparent!important;border:none!important;cursor:pointer;color:rgba(255,255,255,0.8);padding:7px 14px;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-family:system-ui,sans-serif;white-space:nowrap"><svg width="14" height="14" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="6.5" cy="6.5" r="4.5"/><path d="M10 10l3 3"/></svg>Search</button>
+      <div style="width:1px;height:18px;background:rgba(255,255,255,0.25)"></div>
+      <button style="background:transparent!important;border:none!important;cursor:pointer;color:rgba(255,255,255,0.8);padding:7px 14px;display:inline-flex;align-items:center;gap:5px;font-size:13px;font-family:system-ui,sans-serif;white-space:nowrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>En</button>
+      <div style="width:1px;height:18px;background:rgba(255,255,255,0.25)"></div>
+      <button style="background:transparent!important;border:none!important;cursor:pointer;color:rgba(255,255,255,0.8);padding:7px 12px;display:inline-flex;align-items:center;font-family:system-ui,sans-serif"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="5" r="2"/><path d="M12 7v5m0 0l-4 5m4-5l4 5M8 12H5m14 0h-3"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-in">
+    <h1 class="hero-h1">Open Roles at Teyseer Group</h1>
+    <p class="hero-sub">14 positions across automotive, IT, contracting, manufacturing, and facility management.</p>
+  </div>
+</section>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <div class="filter-in">
+    <div class="f-search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input id="searchInput" type="text" placeholder="Search roles…" oninput="applyFilters()" />
+    </div>
+    <select class="f-select" id="fVert" onchange="applyFilters()">
+      <option value="">All Verticals</option>
+      <option value="auto">Automotive</option>
+      <option value="it">IT</option>
+      <option value="constr">Contracting</option>
+      <option value="mfg">Manufacturing</option>
+      <option value="bm">Building Materials</option>
+      <option value="fm">Facility Management</option>
+    </select>
+    <select class="f-select" id="fType" onchange="applyFilters()">
+      <option value="">All Types</option>
+      <option value="full">Full-time</option>
+      <option value="grad">Graduate</option>
+      <option value="intern">Internship</option>
+    </select>
+    <select class="f-select" id="fLevel" onchange="applyFilters()">
+      <option value="">All Levels</option>
+      <option value="entry">Entry Level</option>
+      <option value="mid">Mid-Level</option>
+      <option value="senior">Senior</option>
+    </select>
+    <span class="f-count" id="fCount">14 roles</span>
+    <button class="f-clear" onclick="clearFilters()">Clear</button>
+  </div>
+</div>
+
+<!-- MAIN 3-COLUMN -->
+<div class="main3">
+  <div class="job-sidebar" id="jobSidebar"></div>
+  <div class="job-detail" id="jobDetail">
+    <div style="padding:60px 0;text-align:center;color:var(--steel);font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase">Select a role to view details</div>
+  </div>
+  <div class="insights-panel">
+    <div class="ip-head">Hiring Insights</div>
+    <p style="font-size:11px;color:var(--muted);line-height:1.6;margin-bottom:4px">Based on recent hires across Teyseer Group.</p>
+    <div class="ip-sec-title">Top Skills in Demand</div>
+    <div id="skillBars"></div>
+    <div class="ip-divider"></div>
+    <div class="ip-sec-title">Previously Worked As</div>
+    <div id="prevRoles"></div>
+    <div class="ip-divider"></div>
+    <div class="ip-sec-title">Similar Roles</div>
+    <div id="similarJobs"></div>
+  </div>
+</div>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-in">
+    <h2 class="cta-h2">Don't See the Right Role?</h2>
+    <div class="cta-btns">
+      <a class="cta-btn-pri" href="Careers Landing.html">Explore Career Pathways</a>
+      <a class="cta-btn-sec" href="Talent Community.html">Join Talent Community →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background:#2A3C8E;color:#fff;font-family:system-ui,sans-serif;display:block">
+  <div style="max-width:1320px;margin:0 auto;padding:60px 40px 56px;display:flex;align-items:flex-start;gap:0">
+    <div style="flex:0 0 340px;padding-right:40px">
+      <img src="img/teyseer-logo-full.png" alt="Teyseer" style="height:50px;width:auto;display:block;filter:brightness(0) invert(1);margin-bottom:14px" />
+      <p style="font-size:13px;color:rgba(255,255,255,0.38);line-height:1.7;max-width:240px;margin:0">Building excellence since 1968. A trusted leader in automotive, technology, and national development.</p>
+    </div>
+    <div style="flex:1"></div>
+    <div style="flex:0 0 190px;padding-right:32px">
+      <p style="font-size:14px;font-weight:500;color:rgba(255,255,255,0.75);margin:0 0 20px 0">Careers</p>
+      <a href="Careers Landing.html" style="display:block;font-size:13px;color:rgba(255,255,255,0.55);text-decoration:none;margin-bottom:12px">Overview</a>
+      <a href="Roles.html" style="display:block;font-size:13px;color:rgba(255,255,255,0.55);text-decoration:none;margin-bottom:12px">Open Roles</a>
+      <a href="Talent Community.html" style="display:block;font-size:13px;color:rgba(255,255,255,0.55);text-decoration:none;margin-bottom:12px">Talent Community</a>
+    </div>
+    <div style="flex:0 0 190px;padding-right:32px">
+      <p style="font-size:14px;font-weight:500;color:rgba(255,255,255,0.75);margin:0 0 20px 0">Verticals</p>
+      <a href="#" style="display:block;font-size:13px;color:rgba(255,255,255,0.55);text-decoration:none;margin-bottom:12px">Automotive</a>
+      <a href="#" style="display:block;font-size:13px;color:rgba(255,255,255,0.55);text-decoration:none;margin-bottom:12px">Information Technology</a>
+      <a href="#" style="display:block;font-size:13px;color:rgba(255,255,255,0.55);text-decoration:none;margin-bottom:12px">Contracting</a>
+    </div>
+    <div style="flex:0 0 190px">
+      <p style="font-size:14px;font-weight:500;color:rgba(255,255,255,0.75);margin:0 0 20px 0">Contact</p>
+      <a href="mailto:careers@teyseergroup.com" style="display:block;font-size:13px;color:rgba(255,255,255,0.55);text-decoration:none;margin-bottom:12px">careers@teyseergroup.com</a>
+      <a href="https://teyseergroup.com" style="display:block;font-size:13px;color:rgba(255,255,255,0.55);text-decoration:none;margin-bottom:12px">teyseergroup.com</a>
+    </div>
+  </div>
+  <div style="border-top:1px solid rgba(255,255,255,0.12);max-width:1320px;margin:0 auto;padding:20px 40px;display:flex;align-items:center;justify-content:space-between">
+    <p style="font-size:12px;color:rgba(255,255,255,0.35);margin:0">© 2025 Teyseer Holding W.L.L. All rights reserved.</p>
+    <div style="display:flex;gap:10px">
+      <a href="https://www.linkedin.com/company/teyseer-group" target="_blank" style="width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,0.1);display:inline-flex;align-items:center;justify-content:center;text-decoration:none"><svg viewBox="0 0 24 24" style="width:14px;height:14px;fill:rgba(255,255,255,0.6)"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 56"><rect width="80" height="14" fill="#2A3C8E"/><text x="4" y="9" font-family="sans-serif" font-size="5" fill="white">Open Roles</text><rect y="14" width="80" height="42" fill="#F4F3EF"/><rect x="2" y="14" width="18" height="42" fill="#DCE5F2" opacity="0.8"/><rect x="22" y="14" width="38" height="42" fill="#FFFFFF"/><rect x="62" y="14" width="16" height="42" fill="#F4F3EF"/></svg></template>
+
+<script>
+var JOBS=[
+  {id:1,title:"Service Advisor — Suzuki After-Sales",vert:"auto",vertL:"Automotive",type:"full",typeL:"Full-time",level:"mid",dept:"After-Sales",loc:"Airport Road, Doha",posted:2,desc:"Join Teyseer Motors as a Service Advisor for the Suzuki after-sales team. You will be the first point of contact for Suzuki vehicle owners, managing service bookings, communicating repair timelines, and ensuring customer satisfaction throughout the workshop experience.",resp:["Greet customers and assess vehicle service needs","Coordinate with workshop technicians to schedule and prioritise jobs","Communicate repair status updates to customers proactively","Process service invoices and manage warranty claims","Achieve monthly customer satisfaction targets"],req:["2+ years in automotive service advisory or customer service","Knowledge of Suzuki or Japanese vehicles preferred","Strong communication skills in English and Arabic","Proficiency in DMS software"],skills:["Customer Service","Automotive Knowledge","DMS Systems","Communication","Warranty Processing"]},
+  {id:2,title:"Sales Executive — GWM & Peugeot",vert:"auto",vertL:"Automotive",type:"full",typeL:"Full-time",level:"mid",dept:"Sales",loc:"Salwa Road Showroom",posted:5,desc:"Teyseer Motors is looking for an energetic Sales Executive to drive GWM and Peugeot vehicle sales across our Salwa Road flagship showroom. You will develop customer relationships, manage your pipeline in our CRM, and achieve monthly sales targets.",resp:["Achieve individual and team monthly vehicle sales targets","Manage and grow a personal pipeline of customer enquiries","Conduct vehicle demonstrations and test drives","Process sales documentation including financing applications","Coordinate with F&I team on customer finance and insurance"],req:["2+ years automotive sales experience in Qatar or GCC","Experience with CRM sales tracking systems","Strong negotiation and closing skills","Valid Qatar driving licence"],skills:["Sales","Negotiation","CRM Systems","Product Knowledge","Customer Relationship"]},
+  {id:3,title:"Fleet Operations Coordinator",vert:"auto",vertL:"Automotive",type:"full",typeL:"Full-time",level:"mid",dept:"Operations",loc:"Teyseer Rent A Car HQ",posted:7,desc:"Support Teyseer Rent A Car's fleet operations team in managing day-to-day vehicle movements, maintenance scheduling, and fleet utilisation reporting. This role plays a key operational part in ensuring our fleet of 800+ vehicles is ready for customers.",resp:["Monitor daily fleet availability and vehicle return schedules","Coordinate with maintenance team on scheduled and unscheduled servicing","Manage vehicle registration and insurance documentation","Generate weekly fleet utilisation and KPI reports","Liaise with branch teams on vehicle demand and redistribution"],req:["2+ years in fleet or logistics coordination","Experience with fleet management software","Strong Excel and reporting skills","Organised with attention to detail"],skills:["Fleet Management","Logistics","MS Excel","Reporting","Operations"]},
+  {id:4,title:"Pre-Sales Engineer — Dell Infrastructure",vert:"it",vertL:"IT",type:"full",typeL:"Full-time",level:"mid",dept:"Pre-Sales",loc:"Old Airport Road, Doha",posted:3,desc:"Computer Arabia is hiring a Pre-Sales Engineer to lead technical engagements for Dell Technologies infrastructure solutions. You will work closely with account managers to design enterprise server, storage, and networking solutions for clients across banking, energy, and government sectors.",resp:["Lead technical discovery sessions with enterprise customers","Design and propose Dell PowerEdge, PowerStore, and PowerSwitch solutions","Prepare Bills of Materials and technical proposals","Conduct proof-of-concept demos and technical presentations","Support tender responses with technical documentation"],req:["3+ years pre-sales engineering experience","Dell Technologies certification (DCSE or higher preferred)","Strong knowledge of server, storage, and networking infrastructure","Experience with virtualisation (VMware, Hyper-V)"],skills:["Dell Technologies","Network Infrastructure","Pre-Sales Engineering","VMware","Technical Proposals"]},
+  {id:5,title:"Cybersecurity Analyst — Palo Alto",vert:"it",vertL:"IT",type:"full",typeL:"Full-time",level:"mid",dept:"Security",loc:"Old Airport Road, Doha",posted:7,desc:"Join Computer Arabia's cybersecurity practice as a Palo Alto-focused Security Analyst. You will support the deployment and management of NGFW, Prisma Cloud, and Cortex XDR solutions for enterprise and government clients across Qatar.",resp:["Configure and manage Palo Alto NGFW and Panorama deployments","Monitor SIEM dashboards and investigate security incidents","Prepare threat analysis and incident response reports","Support client security assessments and gap analyses","Maintain cybersecurity documentation and runbooks"],req:["PCNSA or PCNSE certification required","2+ years hands-on Palo Alto experience","Knowledge of SIEM platforms (Splunk, QRadar)","Experience with SOC environments preferred"],skills:["Palo Alto Networks","SIEM","Threat Analysis","Incident Response","NGFW"]},
+  {id:6,title:"Cloud Solutions Architect",vert:"it",vertL:"IT",type:"full",typeL:"Full-time",level:"senior",dept:"Cloud",loc:"Computer Arabia HQ",posted:14,desc:"Lead cloud architecture engagements for Computer Arabia's enterprise client base. You will design multi-cloud solutions spanning Microsoft Azure, private cloud, and hybrid deployments for clients in energy, banking, and public sector.",resp:["Lead cloud transformation workshops with enterprise clients","Design multi-cloud architectures (Azure, VMware, private cloud)","Produce high-level and low-level design documentation","Support presales and bid management with cloud architecture","Mentor junior team members on cloud best practices"],req:["5+ years cloud architecture experience","Microsoft Azure Solutions Architect certification","Experience with hybrid cloud and HCI deployments","Strong documentation and stakeholder management skills"],skills:["Microsoft Azure","Cloud Architecture","Hybrid Cloud","HCI","Enterprise Architecture"]},
+  {id:7,title:"Internship — Business Development",vert:"it",vertL:"IT",type:"intern",typeL:"Internship",level:"entry",dept:"Business Development",loc:"Doha, Qatar",posted:7,desc:"A 3-month structured internship in Computer Arabia's Business Development team. You will support the team with market research, proposal preparation, client communication, and CRM data management.",resp:["Assist with market research and competitive analysis","Support proposal and RFP response preparation","Maintain and update CRM records","Attend client meetings and take notes","Help coordinate events and client engagement activities"],req:["Currently enrolled in business, IT, or engineering degree","Strong written communication in English","Proficiency in MS Office (PowerPoint, Excel)","Organised and detail-oriented"],skills:["Research","Communication","MS Office","CRM","Business Development"]},
+  {id:8,title:"Site Engineer — Civil & Structural",vert:"constr",vertL:"Contracting",type:"full",typeL:"Full-time",level:"mid",dept:"Engineering",loc:"Industrial Area, Doha",posted:4,desc:"Teyseer Contracting requires a Site Engineer to oversee civil and structural works on active construction projects across Doha. You will coordinate subcontractors, manage site safety, and report progress against the master programme.",resp:["Supervise day-to-day civil and structural site activities","Review shop drawings and ensure construction aligns with specifications","Coordinate with subcontractors and QA/QC teams","Maintain daily site reports and progress photographs","Attend site meetings and update programme trackers"],req:["Bachelor's in Civil Engineering","3+ years site engineering experience in Qatar or GCC","Proficiency in AutoCAD","Valid Qatar driving licence"],skills:["Civil Engineering","AutoCAD","Site Management","QA/QC","Subcontractor Coordination"]},
+  {id:9,title:"Project Manager — Infrastructure",vert:"constr",vertL:"Contracting",type:"full",typeL:"Full-time",level:"senior",dept:"Project Management",loc:"Industrial Area, Doha",posted:7,desc:"Lead the delivery of infrastructure and building projects for Teyseer Contracting. You will manage the full project lifecycle from mobilisation to handover — owning programme, cost, quality, and HSE performance.",resp:["Lead project delivery from contract award to final handover","Manage project budget, programme, and resource allocation","Oversee subcontractor performance and contract compliance","Chair weekly progress meetings and prepare client reports","Coordinate with client representatives and consultant teams"],req:["PMP certification or equivalent","8+ years project management experience in Qatar","Experience with FIDIC contracts","Strong commercial and claims awareness"],skills:["Project Management","FIDIC Contracts","Primavera P6","Cost Control","Stakeholder Management"]},
+  {id:10,title:"Quantity Surveyor",vert:"constr",vertL:"Contracting",type:"full",typeL:"Full-time",level:"mid",dept:"Commercial",loc:"Doha, Qatar",posted:14,desc:"Teyseer Contracting requires an experienced Quantity Surveyor to manage commercial and contractual matters on active projects. You will prepare valuations, manage variations, and support dispute resolution.",resp:["Prepare and submit monthly interim payment applications","Evaluate and price variations and claims","Maintain cost-to-complete forecasts and cash flow projections","Review subcontractor applications and certify payments","Support dispute resolution and final account negotiations"],req:["BSc Quantity Surveying or equivalent","4+ years QS experience in GCC","Strong knowledge of FIDIC contract conditions","Proficiency in CostX or Excel"],skills:["Cost Estimation","Bill of Quantities","FIDIC","Variations Management","Contract Administration"]},
+  {id:11,title:"Graduate Trainee — Manufacturing & Operations",vert:"mfg",vertL:"Manufacturing",type:"grad",typeL:"Graduate Programme",level:"entry",dept:"Operations",loc:"Industrial Area, Doha",posted:3,desc:"Teyseer Group's two-year Graduate Programme — Manufacturing & Operations rotation. You will rotate across Qatar Plant Hire, Gulf Glass Fibre, and Teyseer Building Materials, developing broad operational and commercial expertise within the Group's manufacturing and construction divisions.",resp:["Complete structured rotations across manufacturing and logistics operations","Participate in improvement projects and Kaizen initiatives","Shadow department heads and attend leadership development workshops","Complete assigned learning milestones and quarterly reviews","Contribute to operational efficiency analysis"],req:["Bachelor's in Engineering, Operations, or related field (2024–2025 graduate)","Strong analytical and problem-solving skills","Ambitious, curious, and team-oriented","Qatari national or GCC resident preferred"],skills:["Engineering","Problem Solving","Analytical Thinking","Manufacturing","Teamwork"]},
+  {id:12,title:"HSE Officer — Safety Equipment",vert:"mfg",vertL:"Manufacturing",type:"full",typeL:"Full-time",level:"mid",dept:"HSE",loc:"Industrial Area, Doha",posted:7,desc:"Teyseer Building Materials & Transport is seeking an HSE Officer to oversee health, safety, and environmental compliance across our industrial and logistics operations in the Industrial Area.",resp:["Conduct daily site safety inspections and toolbox talks","Investigate incidents and near misses; prepare root cause reports","Maintain HSE registers, permits to work, and documentation","Deliver HSE inductions for new employees and subcontractors","Coordinate with Qatari regulatory authorities on compliance matters"],req:["NEBOSH International General Certificate (or higher)","3+ years HSE experience in industrial or construction environment","Knowledge of Qatar HSE regulations","First Aid certification"],skills:["NEBOSH","Risk Assessment","HSE Compliance","Incident Investigation","Regulatory Affairs"]},
+  {id:13,title:"Procurement Coordinator — Building Materials",vert:"bm",vertL:"Building Materials",type:"full",typeL:"Full-time",level:"mid",dept:"Procurement",loc:"Doha, Qatar",posted:5,desc:"Support the procurement team at Teyseer Building Materials & Transport in managing supplier relationships, purchase orders, and import logistics for our construction materials portfolio.",resp:["Raise and track purchase orders across local and international suppliers","Obtain and compare quotations for construction materials","Coordinate import documentation, LC management, and customs clearance","Maintain procurement records and supplier database","Support tender preparation with material cost schedules"],req:["3+ years procurement experience in construction materials","Knowledge of import logistics and LC procedures","ERP system experience (SAP or Oracle preferred)","Strong negotiation and supplier management skills"],skills:["Procurement","Supply Chain","ERP Systems","Import Logistics","Supplier Management"]},
+  {id:14,title:"Facilities Manager — HVAC & MEP",vert:"fm",vertL:"Facility Management",type:"full",typeL:"Full-time",level:"senior",dept:"Facilities",loc:"Al Muntazah, Doha",posted:3,desc:"Lead the delivery of integrated facility management services — with a focus on HVAC and MEP systems — for Teyseer Services Company's commercial and government client portfolio across Qatar.",resp:["Oversee planned and reactive maintenance of HVAC, electrical, plumbing, and fire systems","Manage a team of technicians and subcontractor relationships","Ensure compliance with client SLAs and QCDD regulations","Prepare monthly FM performance reports for clients","Lead energy efficiency and sustainability initiatives"],req:["10+ years FM experience; 3+ years in senior management role","Strong HVAC and MEP technical background","PMP or BIFM qualification preferred","Experience with CAFM systems"],skills:["HVAC","MEP","Facilities Management","CAFM Systems","Contract Management"]}
+];
+
+var SKILLS_INSIGHTS=[
+  {n:"Engineering & Technical",p:72},{n:"Customer Service",p:58},{n:"Project Management",p:54},
+  {n:"IT & Cloud Solutions",p:48},{n:"Sales & Business Dev",p:42},{n:"HSE & Compliance",p:34}
+];
+var PREV_ROLES=["Sales Representative","Customer Service Agent","Junior Engineer","IT Support Specialist","Site Supervisor","Business Analyst","Procurement Officer","Field Technician"];
+
+var filtered=JOBS, activeId=JOBS[0].id;
+
+function applyFilters(){
+  var q=document.getElementById("searchInput").value.toLowerCase();
+  var v=document.getElementById("fVert").value;
+  var t=document.getElementById("fType").value;
+  var l=document.getElementById("fLevel").value;
+  filtered=JOBS.filter(function(j){
+    return(!q||j.title.toLowerCase().indexOf(q)>-1||j.dept.toLowerCase().indexOf(q)>-1)
+      &&(!v||j.vert===v)&&(!t||j.type===t)&&(!l||j.level===l);
+  });
+  document.getElementById("fCount").textContent=filtered.length+" role"+(filtered.length!==1?"s":"");
+  if(filtered.length&&!filtered.find(function(j){return j.id===activeId;})) activeId=filtered[0].id;
+  renderSidebar(); renderDetail();
+}
+
+function clearFilters(){
+  document.getElementById("searchInput").value="";
+  ["fVert","fType","fLevel"].forEach(function(id){document.getElementById(id).value="";});
+  applyFilters();
+}
+
+function renderSidebar(){
+  var sb=document.getElementById("jobSidebar");
+  if(!filtered.length){sb.innerHTML='<div class="no-jobs-msg">No roles found</div>';return;}
+  sb.innerHTML=filtered.map(function(j){
+    return '<div class="job-item'+(j.id===activeId?" active":"")+'" onclick="selectJob('+j.id+')">'
+      +'<div class="ji-vert">'+j.vertL+'</div>'
+      +'<div class="ji-title">'+j.title+'</div>'
+      +'<div class="ji-meta">'+j.loc+'<span class="ji-type">'+j.typeL+'</span></div>'
+      +'<div style="font-family:var(--mono);font-size:9px;color:var(--steel);margin-top:3px">'+j.posted+'d ago</div>'
+      +'</div>';
+  }).join("");
+}
+
+function selectJob(id){activeId=id;renderSidebar();renderDetail();}
+
+function renderDetail(){
+  var jd=document.getElementById("jobDetail");
+  var j=JOBS.find(function(x){return x.id===activeId;});
+  if(!j){jd.innerHTML='<div style="padding:60px;text-align:center;color:var(--steel);font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase">Select a role</div>';return;}
+  var skillsHtml=j.skills.map(function(s){return'<span class="skill-chip">'+s+'</span>';}).join(" ");
+  var respHtml=j.resp.map(function(r){return'<li>'+r+'</li>';}).join("");
+  var reqHtml=j.req.map(function(r){return'<li>'+r+'</li>';}).join("");
+  jd.innerHTML='<span class="jd-chip">'+j.vertL+' · '+j.typeL+'</span>'
+    +'<h2 class="jd-title">'+j.title+'</h2>'
+    +'<div class="jd-meta-row">'
+    +'<span class="jd-meta-item"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>'+j.loc+'</span>'
+    +'<span class="jd-meta-item"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a4 4 0 0 1 8 0v2"/></svg>'+j.dept+'</span>'
+    +'<span class="jd-meta-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>Posted '+j.posted+' day'+(j.posted!==1?"s":"")+" ago</span>"
+    +'</div>'
+    +'<button class="jd-apply" onclick="alert(\'Application flow — connect to your ATS\')">Apply Now →</button>'
+    +'<div class="jd-section-title">About the Role</div>'
+    +'<div class="jd-body"><p>'+j.desc+'</p></div>'
+    +'<div class="jd-divider"></div>'
+    +'<div class="jd-section-title">Responsibilities</div>'
+    +'<div class="jd-body"><ul>'+respHtml+'</ul></div>'
+    +'<div class="jd-divider"></div>'
+    +'<div class="jd-section-title">Requirements</div>'
+    +'<div class="jd-body"><ul>'+reqHtml+'</ul></div>'
+    +'<div class="jd-divider"></div>'
+    +'<div class="jd-section-title">Key Skills</div>'
+    +'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">'+skillsHtml+'</div>';
+  renderSimilarJobs(j);
+}
+
+function renderSimilarJobs(current){
+  var similar=JOBS.filter(function(j){return j.id!==current.id&&j.vert===current.vert;}).slice(0,3);
+  var el=document.getElementById("similarJobs");
+  if(!similar.length){el.innerHTML='<div style="font-size:11px;color:var(--steel)">No similar roles currently open.</div>';return;}
+  el.innerHTML=similar.map(function(j){
+    return'<div class="sim-job" onclick="selectJob('+j.id+')">'
+      +'<div class="sim-job-title">'+j.title+'</div>'
+      +'<div class="sim-job-meta">'+j.loc+' · '+j.typeL+'</div>'
+      +'</div>';
+  }).join("");
+}
+
+function renderInsights(){
+  document.getElementById("skillBars").innerHTML=SKILLS_INSIGHTS.map(function(s){
+    return'<div class="skill-bar-ins"><div class="sbr"><span>'+s.n+'</span><span>'+s.p+'%</span></div>'
+      +'<div class="sb-track"><div class="sb-fill" style="width:'+s.p+'%"></div></div></div>';
+  }).join("");
+  document.getElementById("prevRoles").innerHTML=PREV_ROLES.map(function(r){
+    return'<div class="prev-role-item">'+r+'</div>';
+  }).join("");
+}
+
+renderInsights();
+applyFilters();
+</script>
+</body>
+</html>
